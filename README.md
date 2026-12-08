@@ -1,12 +1,27 @@
 # NBA Live Win Probability
 
-An NBA play-by-play forecaster that blends a game-state model with Bayesian shooting-form updates and a semi-Markov possession simulation. The live dashboard compares rolling Elo, preseason Elo, ESPN, and Kalshi.
+An NBA play-by-play system that estimates the home team's probability of winning after each observed play. The project processed **14.3 million events from 31,351 completed games** across 26 season files.
+
+## Model
+
+- **Game-state baseline.** Regularized logistic regression uses score margin scaled by the square root of time remaining, inferred possession, and pregame team strength.
+- **Bayesian shooting form.** Empirical Bayes shrinks each player's shot-zone make rate toward the league average. A sequential, mean-reverting filter updates shooting form after observed attempts. Shot usage and observed substitutions determine how much each player contributes to the team's current form.
+- **Semi-Markov simulation.** The simulator jointly samples points and possession duration from quarter-dependent transition distributions. It runs 1,024 paths and blends its win estimate with the logistic forecast, using 25% simulation weight in quarters 1–3 and 10% in quarter 4.
+- **Live evaluation.** The watcher freezes rolling Elo using completed games from earlier dates and records a preseason-Elo control on the same inputs. It logs timestamps and displays both model forecasts, ESPN's forecast, and Kalshi's bid–ask midpoint.
 
 ## Results
 
-The 1,024-path model scored **0.41029 log loss** across 14,750 historical matches, versus Kalshi's 0.41238 and ESPN's 0.41756. The paired 95% interval against Kalshi included zero overall. Fourth-quarter log loss was **0.21403** versus Kalshi's 0.22558 and ESPN's 0.21758. The archived-spread backtest and the live Elo configuration use different pregame inputs.
+Lower is better. Each row compares all three forecasts on the same plays.
 
-In the matched pregame-input backtest, rolling Elo improved log loss from 0.44154 to 0.42660 versus preseason Elo. See the [Kalshi benchmark](results/kalshi_full_1024_archive_evaluation.json), [Elo backtest](results/pregame_hybrid_evaluation.json), and [research paper](docs/research-paper.pdf).
+| Evaluation | Games | Plays | Model log loss | ESPN log loss | Kalshi log loss | Model Brier | ESPN Brier | Kalshi Brier |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Historical, all quarters | 1,717 | 14,750 | **0.41029** | 0.41756 | 0.41238 | **0.13680** | 0.13942 | 0.13735 |
+| Historical, fourth quarter | 1,687 | 4,840 | **0.21403** | 0.21758 | 0.22558 | **0.06818** | 0.06927 | 0.07132 |
+| Live pilot, Warriors–Pelicans | 1 | 132 | 0.65794 | **0.51658** | 0.51982 | 0.22499 | **0.16615** | 0.16741 |
+
+The historical model used archived pregame spreads and matched Kalshi's last completed one-minute quote interval to each play timestamp. The paired, game-level 95% interval for model minus Kalshi log loss was **−0.00529 to +0.00150** overall and **−0.01558 to −0.00690** in the fourth quarter. The initial live pilot used frozen preseason Elo. [Historical benchmark](results/kalshi_full_1024_archive_evaluation.json) · [Live pilot](results/prospective_401937106_kalshi_score.json)
+
+In a separate pregame-input ablation across **1,711 games and 14,696 plays**, rolling Elo reduced log loss from **0.44154 to 0.42660** and Brier score from **0.14943 to 0.14323** versus preseason Elo. The paired 95% log-loss interval was **−0.01911 to −0.00983**. [Elo backtest](results/pregame_hybrid_evaluation.json) · [Research paper](docs/research-paper.pdf)
 
 ## Run
 
