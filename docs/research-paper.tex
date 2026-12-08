@@ -1,0 +1,130 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[OT1]{fontenc}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{\vspace{-2em}Live NBA Win Probability with Bayesian Shooting Form\\and Semi-Markov Possessions}
+\author{David Anh Do}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We estimate the home team's win probability during NBA games using a regularized game-state forecast blended with a semi-Markov possession simulation. An empirical Bayes shooting prior and a sequential form filter let recent attempts influence simulated scoring. On 10,953 matched checkpoints in 2021--22, the original hybrid achieved 0.42532 log loss versus ESPN's 0.43312. On 11,006 matched checkpoints in 2023--24, increasing the simulation count from 256 to 1,024 reduced log loss from 0.39936 to 0.39899, compared with ESPN's 0.40930. The incremental contribution of player form remains inconclusive. Prospective evaluation and a verified benchmark against the NBA's Leverage model remain open.
+\end{abstract}
+
+\section{Motivation and data}
+A score and game clock summarize the lead but leave out who has possession and who is likely to shoot next. Conversely, ten attempts provide little evidence that a historically 40\% shooter has settled at tonight's observed rate of 20\%. The model lets historical skill and current-game evidence jointly inform a probabilistic forecast. The SportsDataverse archive spans 26 ending-year files (2002 through partial 2027), yielding 31,351 completed games, 14,325,822 events, and 5,259,756 field-goal attempts. Processing produced 281,774 full-regulation checkpoints and 5,739,484 estimated possession transitions. Public events identify recorded shooters and can support possession and substitution inference, with incomplete coverage of lineups, ball handlers between plays, and defensive pressure \cite{archive}.
+
+\section{Model and evaluation}
+\textbf{Bayesian form.} The initial prototype used a regularized shot-quality model with shooter, shot type, point value and available distance. The expanded model shrinks historical shooter-by-zone rates toward league rates. Given prior make probability $p_0$, a latent adjustment $z_t$ gives $\operatorname{logit}(p_t)=\operatorname{logit}(p_0)+z_t$. A mean-reverting filter updates $z_t$ after observed shots. A usage-weighted team summary discounts old attempts and masks observed substitutions out. This adapts the continuous-time treatment of shooting form in Mews and \"Otting \cite{mews}.
+
+\textbf{Semi-Markov simulation.} The model samples a possession's points and duration jointly from historical distributions conditioned on score and clock. Pregame strength and filtered shooting form affect scoring. The full-game kernel varies by quarter, applies opening-possession rules when the tip winner is known, and simulates overtime after a tie \cite{vracar,rule}. The regularized logistic component uses a score margin scaled by the square root of remaining time, inspired by Stern \cite{stern}. Chronological development seasons 2016--17 and 2017--18 selected simulation weights of 25\% in quarters 1--3 and 10\% in quarter 4.
+
+\textbf{Protocol.} Season-specific fits use earlier seasons only. Archived ESPN forecasts are matched on play ID, period, clock and score, then scored against the final winner \cite{maddox}. Full-game tests use nine target clock checkpoints per game. Lower log loss and Brier score indicate better probability forecasts. Differences average within games, with 95\% intervals from a paired bootstrap that resamples whole games. The first two model-search rounds also used stricter round-specific inference.
+
+\clearpage
+\section{Results}
+\begin{table}[h!]
+\centering\small
+\caption{Historical comparisons with ESPN. Differences are model minus ESPN.}
+\begin{tabular}{@{}p{2.70in}rrrrl@{}}
+\hline
+Model and evaluation & Games & Plays & Model & ESPN & Paired 95\% interval \\
+ & & & \multicolumn{2}{c}{Log loss} & \\
+\hline
+Initial simulator, 2025--26 & 160 & 480 & .18844 & .18882 & $[-.01057,+.00966]$\\
+Clock and score, partial 2026--27 & 321 & 946 & .18797 & .19167 & $[-.01067,+.00222]$\\
+Student-$t$ blend, 2022--23 Q4 & 1,228 & 3,664 & .24113 & .24520 & $[-.00665,-.00158]$\\
+Substitution-aware, 2018--19 Q4 & 1,227 & 3,650 & .23049 & .23476 & $[-.00895,+.00029]$\\
+Recalibrated form, 2019--20 Q4 & 1,054 & 3,152 & .25711 & .25940 & $[-.00724,+.00245]$\\
+Recalibrated form, partial 2026--27 Q4 & 321 & 946 & .18663 & .19167 & $[-.01079,-.00130]$\\
+Pooled substitution-aware Q4 & 2,936 & 8,740 & .22811 & .23195 & $[-.00660,-.00150]$\\
+Pace-adjusted, 2020--21 Q4 & 1,080 & 3,220 & .22223 & .22629 & $[-.00765,-.00041]$\\
+\hline
+Full game, 2021--22 & 1,230 & 10,953 & .42532 & .43312 & $[-.01397,-.00155]$\\
+Full game, 2023--24 & 1,231 & 11,006 & .39936 & .40930 & $[-.01557,-.00437]$\\
+Full-game model, 2021--22 Q4 subset & 1,230 & 3,662 & .21510 & .21884 & $[-.00836,+.00108]$\\
+Full-game model, 2023--24 Q4 subset & 1,231 & 3,665 & .20543 & .20997 & $[-.00893,-.00025]$\\
+Full game, partial 2026--27 & 329 & 2,879 & .41565 & .41621 & $[-.00900,+.00842]$\\
+\hline
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize
+The pooled row reuses historical cohorts ending in 2019, 2023, 2026, and 2027. The recalibrated and full-game 2026--27 results are exploratory because the cohort had been examined earlier. Quarter subsets reuse their full-game cohorts. The 2022--23 Student-$t$ result also survived its stricter round-specific interval ($-.00734$ to $-.00089$).
+\end{table}
+
+\textbf{Full-game performance.} Brier scores favored the hybrid in 2021--22 (0.14167 vs.\ 0.14497) and 2023--24 (0.13129 vs.\ 0.13512). The direct logistic component alone scored 0.42736 and 0.40013 on those same matched states. The hybrid's largest consistent advantage over ESPN was in quarters 1--3, with paired log-loss differences of $-0.00975$ and $-0.01265$ across the two seasons.
+
+\textbf{Ablations and candidate selection.} On 220,288 held-out shots, Bayesian updating improved next-shot log loss from 0.63290 to 0.63232 (paired interval $[-0.00068,-0.00049]$). On 1,230 games, adding form to the initial simulator changed win log loss from 0.20494 to 0.20492 (interval $[-0.00104,+0.00099]$). Blending the initial simulator into the stronger score model on previously inspected 2025--26 games moved log loss from 0.20141 to 0.20178, and adding form yielded 0.20182. On all eligible 2023--24 regulation states, the standalone form effect was $-0.00003$ (interval $[-0.00040,+0.00031]$). A Gamma--Poisson pace adaptation beat ESPN as part of a hybrid on 2020--21, but turning pace off gave a statistically inconclusive difference.
+
+\textbf{Late-game distribution.} The follow-up Student-$t$ model let final-margin uncertainty depend on clock and score and included known pending free throws. Development selected a zero weight. On the separate 2023--24 Q4 confirmation run the strongest positive-weight alternative achieved 0.20535 log loss and 0.06467 Brier, versus 0.20549 and 0.06465 for the selected model. The paired log-loss change was inconclusive ($[-0.00070,+0.00040]$).
+
+\clearpage
+\section{Recursive model search}
+The search tested ten variants of the full-game hybrid. Calibration and blend experiments used 2016--17 and 2017--18 development forecasts. The comparison seasons were already examined earlier in the project, so their results are retrospective. Each row uses the same matched states as its corresponding original hybrid benchmark. Run settings and results are recorded in the experiment ledger.
+
+\begin{table}[h!]
+\centering\small
+\caption{Recursive experiments. Entries are mean log loss. Dashes indicate an unscored season.}
+\begin{tabular}{@{}p{3.52in}rrl@{}}
+\hline
+Experiment & 2021--22 & 2023--24 & Decision \\
+\hline
+Original 256-path hybrid & .425319 & .399359 & Reference\\
+Logistic stacking & .423359 & .399629 & Retired\\
+Quarter-specific simulation weights & .425688 & .399917 & Retired\\
+Quarter-wise calibration, 256 paths & .422937 & .399338 & Saved separately\\
+Leave-one-season-out calibration penalty & .422945 & .399367 & Retired\\
+Recent turnover, rebound and three-point context & .423383 & .399618 & Exploratory\\
+Team fouls and pending free-throw context & .423442 & .400096 & Exploratory\\
+1,024-path hybrid & -- & \textbf{.398991} & Best on 2023--24\\
+Quarter-wise calibration refit at 1,024 paths & -- & .399218 & Retired\\
+Stronger in-game form shrinkage, 256 paths & -- & .399428 & Retired\\
+70 prior pseudo-attempts, 256 paths & .425189 & .399349 & Retired\\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Simulation precision and calibration.} On 2023--24, the 1,024-path hybrid reduced log loss by 0.000368 on the same 11,006 plays. The game-weighted 95\% interval for the change versus 256 paths was $[-0.000644,-0.000095]$, and the interval versus ESPN was $[-0.01595,-0.00479]$. Brier score was 0.13119 versus ESPN's 0.13512. The refit at 1,024 paths slightly worsened log loss (paired interval $[-0.00186,+0.00227]$). At 256 paths, quarter calibration improved 2021--22 (paired interval $[-0.00461,-0.00026]$) and was effectively tied in 2023--24. On the previously inspected 2026--27 sample it scored 0.41342 versus the original hybrid's 0.41565 (paired interval $[-0.00649,+0.00191]$).
+
+\textbf{Empirical Bayes and endgame context.} Raising player-zone prior concentration from 35 to 70 improved point estimates by 0.000130 and 0.000009. Both game-level intervals included zero. This trial varied the strength of shrinkage toward the league mean. It did not propagate posterior uncertainty into possessions. Lowering the in-game form scale from 0.30 to 0.05 and shortening its half-life from 360 to 120 seconds slightly worsened 2023--24 log loss. The recent-event feature code filtered by clock and could admit later plays recorded at the same clock. Those context results are exploratory. The foul trial added predictors to a stack, and a separate foul transition model remains untested.
+
+\textbf{Live comparability.} The historical inputs can include archived spreads and evolving Elo. The live watcher falls back to frozen preseason Elo when no pregame spread is supplied. A prospective pilot will measure the performance of that live configuration.
+
+\clearpage
+\section{Prospective validation}
+\textbf{Replay checks.} The archived feed reproduced forecasts after every later event was removed. This was checked at 18 late-game states across 18 games with the earlier model and at nine states across all four quarters with the frozen regulation model. The latter used 4,096 simulated paths and took 28--59 ms per forecast locally, excluding network latency. The project passed 14 automated tests at the last verification. These checks establish that the archived replay works. No forecasts captured during an ongoing game were scored in this study.
+
+\textbf{Primary source.} Use ESPN's public scoreboard JSON to find a scheduled game's event ID. Its game-summary JSON provides play-by-play and can include ESPN's win probability keyed by play ID. The existing collector consumes this schema. Live arrival and coverage of ESPN probability values should be measured during the pilot \cite{espn}.
+
+\textbf{Independent and licensed alternatives.} The NBA's live CDN publishes event-level play-by-play, with fields such as clock, possession and event timestamp. It is an independent source for state and latency comparisons. NBA and ESPN IDs need crosswalking before combining their feeds. The league's public Blueprint and Leverage material describes its production statistic, while its underlying per-play win forecasts remain unverified for benchmarking. Sportradar documents a credentialed real-time NBA events feed and lists a three-second cache TTL during live games \cite{nba,leverage,sportradar}.
+
+\textbf{Pilot protocol.} Start the frozen 2026--27 regulation bundle at 1,024 paths before tipoff and save a new log. ESPN listed Miami at Indiana (event 401937103) for December 7 at 4:00 p.m.\ Pacific. A completed ESPN sample returned 436 plays and 436 probability rows, with all 436 IDs matched. The NBA CDN sample previously returned HTTP 403 from this environment. The watcher polls every 20 seconds and records UTC time and model SHA-256. The scorer pairs the first model forecast and first available ESPN probability for the same recorded state before the final. Report polling gaps, match coverage, log loss and Brier score. Use one game to validate the pipeline and multiple games for a paired uncertainty interval.
+
+\begin{verbatim}
+python live.py forecast --model results/live_regulation_2027.joblib \
+  --game-id GAME_ID --paths 1024 --watch --log results/prospective_GAME_ID.jsonl
+python score_live.py results/prospective_GAME_ID.jsonl \
+  --output results/prospective_GAME_ID_score.json
+\end{verbatim}
+
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{0pt}
+\bibitem{archive} SportsDataverse. \href{https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html}{hoopR NBA play-by-play archive}.
+\bibitem{mews} S. Mews and M. \"Otting. \href{https://doi.org/10.1007/s10182-021-00410-y}{Continuous-time modeling of the hot hand in basketball}. \textit{AStA Advances in Statistical Analysis}.
+\bibitem{vracar} P. Vra\v{c}ar, E. \v{S}trumbelj and I. Kononenko. \href{https://doi.org/10.1016/j.eswa.2015.09.004}{Modeling basketball play-by-play data}. \textit{Expert Systems with Applications}.
+\bibitem{stern} H. S. Stern. \href{https://doi.org/10.1080/01621459.1994.10476851}{A Brownian motion model for the progress of sports scores}. \textit{JASA}, 1994.
+\bibitem{rule} NBA. \href{https://official.nba.com/rule-no-6-putting-ball-in-play-live-dead-ball/}{Rule No.\ 6: Putting Ball in Play}.
+\bibitem{maddox} J. T. Maddox, R. Sides and J. L. Harvill. \href{https://arxiv.org/abs/2207.05114}{Bayesian estimation of in-game home team win probability for National Basketball Association games}, 2022.
+\bibitem{espn} ESPN. Public NBA \href{https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard}{scoreboard} and \href{https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910059}{game-summary example}.
+\bibitem{nba} NBA. Live CDN \href{https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600292.json}{play-by-play example}.
+\bibitem{leverage} NBA. \href{https://www.nba.com/news/leverage-stat-explainer}{Leverage Score explainer}, 2026.
+\bibitem{sportradar} Sportradar. \href{https://developer.sportradar.com/basketball/reference/nba-play-by-play}{NBA Game Play-by-Play API}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "validation_season": 2026,
+  "validation_log_loss": {
+    "diffusion_elo": 0.20301056013880686,
+    "diffusion_spread": 0.20175823147152094,
+    "diffusion_recent": 0.20175431876801195,
+    "diffusion_situational": 0.2017032811398634
+  },
+  "selected": "diffusion_situational",
+  "freeze_sha256": "4dacce9817f6cf0abb2d9245e228ae0dc0d67ed5dc8ae8111032c3f88aa80f23",
+  "confirmation_season": 2027,
+  "nominal_alpha": 0.025
+}

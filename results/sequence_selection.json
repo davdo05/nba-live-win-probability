@@ -1,0 +1,42 @@
+[
+  {
+    "variant": "markov_substitutions",
+    "simulation_weight": 0.5,
+    "log_loss": 0.2346661842659109
+  },
+  {
+    "variant": "markov_recent",
+    "simulation_weight": 0.5,
+    "log_loss": 0.23468625720163558
+  },
+  {
+    "variant": "markov_substitutions",
+    "simulation_weight": 0.25,
+    "log_loss": 0.23484649848495268
+  },
+  {
+    "variant": "markov_recent",
+    "simulation_weight": 0.25,
+    "log_loss": 0.2348537123703961
+  },
+  {
+    "variant": "markov_substitutions",
+    "simulation_weight": 0.1,
+    "log_loss": 0.23558719826407937
+  },
+  {
+    "variant": "markov_recent",
+    "simulation_weight": 0.1,
+    "log_loss": 0.23558967892970428
+  },
+  {
+    "variant": "markov_substitutions",
+    "simulation_weight": 1.0,
+    "log_loss": 0.23818412110877038
+  },
+  {
+    "variant": "markov_recent",
+    "simulation_weight": 1.0,
+    "log_loss": 0.23824057543232258
+  }
+]

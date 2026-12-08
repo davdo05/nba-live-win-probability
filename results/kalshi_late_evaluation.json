@@ -1,0 +1,228 @@
+{
+  "protocol": "retrospective, last one-minute home bid/ask midpoint at or before ESPN play wallclock",
+  "panel": "late",
+  "paths": 512,
+  "seasons": {
+    "2023": {
+      "candidate_games": 1319,
+      "coverage": {
+        "no_settled_contract": 1319
+      },
+      "scores": {}
+    },
+    "2024": {
+      "candidate_games": 1320,
+      "coverage": {
+        "no_settled_contract": 1319,
+        "unknown_team": 1
+      },
+      "scores": {}
+    },
+    "2025": {
+      "candidate_games": 1321,
+      "coverage": {
+        "no_settled_contract": 1235,
+        "matched": 82,
+        "no_market_price_matches": 4
+      },
+      "scores": {
+        "games": 82,
+        "plays": 221,
+        "mean_quote_age_seconds": 31.502262443438916,
+        "model": {
+          "log_loss": 0.4044317936781344,
+          "brier": 0.1266966504670845
+        },
+        "kalshi": {
+          "log_loss": 0.42111943694112774,
+          "brier": 0.1302262443438914
+        },
+        "model_minus_kalshi": {
+          "game_weighted_delta": -0.01779491135777936,
+          "bootstrap_95": [
+            -0.03893898130133452,
+            0.004279741698738215
+          ]
+        },
+        "three_way": {
+          "games": 82,
+          "plays": 221,
+          "model": {
+            "log_loss": 0.4044317936781344,
+            "brier": 0.1266966504670845
+          },
+          "kalshi": {
+            "log_loss": 0.42111943694112774,
+            "brier": 0.1302262443438914
+          },
+          "espn": {
+            "log_loss": 0.38777678677159644,
+            "brier": 0.1240359728506787
+          }
+        }
+      }
+    },
+    "2026": {
+      "candidate_games": 1321,
+      "coverage": {
+        "no_settled_contract": 6,
+        "matched": 1286,
+        "no_timestamp_matches": 10,
+        "no_market_price_matches": 19
+      },
+      "scores": {
+        "games": 1286,
+        "plays": 3722,
+        "mean_quote_age_seconds": 30.082482536270824,
+        "model": {
+          "log_loss": 0.21126600898562686,
+          "brier": 0.06778168203090264
+        },
+        "kalshi": {
+          "log_loss": 0.22081820928492135,
+          "brier": 0.07039181219774315
+        },
+        "model_minus_kalshi": {
+          "game_weighted_delta": -0.009580501565844987,
+          "bootstrap_95": [
+            -0.01437600300335238,
+            -0.004618448366030302
+          ]
+        },
+        "three_way": {
+          "games": 1286,
+          "plays": 3722,
+          "model": {
+            "log_loss": 0.21126600898562686,
+            "brier": 0.06778168203090264
+          },
+          "kalshi": {
+            "log_loss": 0.22081820928492135,
+            "brier": 0.07039181219774315
+          },
+          "espn": {
+            "log_loss": 0.2153832706231016,
+            "brier": 0.06888625147770017
+          }
+        }
+      }
+    },
+    "2027": {
+      "candidate_games": 329,
+      "coverage": {
+        "matched": 319,
+        "no_timestamp_matches": 10
+      },
+      "scores": {
+        "games": 319,
+        "plays": 897,
+        "mean_quote_age_seconds": 29.860646599777034,
+        "model": {
+          "log_loss": 0.17895080695889215,
+          "brier": 0.05604095897420764
+        },
+        "kalshi": {
+          "log_loss": 0.19713695024305058,
+          "brier": 0.06067892976588629
+        },
+        "model_minus_kalshi": {
+          "game_weighted_delta": -0.017303790034579297,
+          "bootstrap_95": [
+            -0.027332914232310886,
+            -0.006758482973182775
+          ]
+        },
+        "three_way": {
+          "games": 319,
+          "plays": 897,
+          "model": {
+            "log_loss": 0.17895080695889215,
+            "brier": 0.05604095897420764
+          },
+          "kalshi": {
+            "log_loss": 0.19713695024305058,
+            "brier": 0.06067892976588629
+          },
+          "espn": {
+            "log_loss": 0.18473843036777232,
+            "brier": 0.05736872129319955
+          }
+        }
+      }
+    }
+  },
+  "scores": {
+    "games": 1687,
+    "plays": 4840,
+    "mean_quote_age_seconds": 30.106198347107437,
+    "model": {
+      "log_loss": 0.21409718712592915,
+      "brier": 0.06829589265952676
+    },
+    "kalshi": {
+      "log_loss": 0.22557533365505847,
+      "brier": 0.07132382747933884
+    },
+    "model_minus_kalshi": {
+      "game_weighted_delta": -0.011440199624211828,
+      "bootstrap_95": [
+        -0.01553686007861093,
+        -0.007113523207837578
+      ]
+    },
+    "three_way": {
+      "games": 1687,
+      "plays": 4840,
+      "model": {
+        "log_loss": 0.21409718712592915,
+        "brier": 0.06829589265952676
+      },
+      "kalshi": {
+        "log_loss": 0.22557533365505847,
+        "brier": 0.07132382747933884
+      },
+      "espn": {
+        "log_loss": 0.2175755320610741,
+        "brier": 0.06926990103305784
+      }
+    }
+  },
+  "by_quarter": {
+    "4": {
+      "games": 1687,
+      "plays": 4840,
+      "mean_quote_age_seconds": 30.106198347107437,
+      "model": {
+        "log_loss": 0.21409718712592915,
+        "brier": 0.06829589265952676
+      },
+      "kalshi": {
+        "log_loss": 0.22557533365505847,
+        "brier": 0.07132382747933884
+      },
+      "model_minus_kalshi": {
+        "game_weighted_delta": -0.011440199624211828,
+        "bootstrap_95": [
+          -0.01553686007861093,
+          -0.007113523207837578
+        ]
+      },
+      "three_way": {
+        "games": 1687,
+        "plays": 4840,
+        "model": {
+          "log_loss": 0.21409718712592915,
+          "brier": 0.06829589265952676
+        },
+        "kalshi": {
+          "log_loss": 0.22557533365505847,
+          "brier": 0.07132382747933884
+        },
+        "espn": {
+          "log_loss": 0.2175755320610741,
+          "brier": 0.06926990103305784
+        }
+      }
+    }
+  }
+}

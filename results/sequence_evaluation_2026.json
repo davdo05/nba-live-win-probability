@@ -1,0 +1,77 @@
+{
+  "games": 1321,
+  "plays": 3963,
+  "scores": {
+    "candidate": {
+      "log_loss": 0.20831519582256716,
+      "brier": 0.06676346756513066
+    },
+    "no_bayesian": {
+      "log_loss": 0.2084818479688973,
+      "brier": 0.06679186967387857
+    },
+    "direct": {
+      "log_loss": 0.20868695010995306,
+      "brier": 0.06688148488780862
+    }
+  },
+  "bayesian_increment": {
+    "game_weighted_delta": -0.00016665214633010823,
+    "bootstrap_95": [
+      -0.0007568550859827026,
+      0.000443216114389012
+    ]
+  },
+  "espn": {
+    "games": 160,
+    "plays": 480,
+    "scores": {
+      "candidate": {
+        "log_loss": 0.1863790162998899,
+        "brier": 0.05987513871320792
+      },
+      "no_bayesian": {
+        "log_loss": 0.1859883538173045,
+        "brier": 0.059679094164446944
+      },
+      "direct": {
+        "log_loss": 0.1864848879752102,
+        "brier": 0.060128459410390134
+      },
+      "espn": {
+        "log_loss": 0.1888195614908059,
+        "brier": 0.06004320208333334
+      }
+    },
+    "difference": {
+      "game_weighted_delta": -0.002440545190916032,
+      "bootstrap_95": [
+        -0.010422566096767517,
+        0.005559257610177189
+      ]
+    }
+  },
+  "year": 2026,
+  "selected_on": [
+    2017,
+    2018
+  ],
+  "selection": {
+    "variant": "markov_substitutions",
+    "simulation_weight": 0.5,
+    "log_loss": 0.2346661842659109
+  },
+  "shooting": {
+    "attempts": 235860,
+    "static": {
+      "log_loss": 0.6584014722825761,
+      "brier": 0.23271797305847608
+    },
+    "bayesian": {
+      "log_loss": 0.6585717825327543,
+      "brier": 0.23280088601777832
+    },
+    "substitution_signal_nonzero": 3963
+  },
+  "paths_per_state": 512
+}

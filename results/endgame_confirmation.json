@@ -1,0 +1,77 @@
+{
+  "year": 2024,
+  "selected": {
+    "markov_weight": 0.1,
+    "distribution_weight": 0.0,
+    "log_loss": 0.23451663074365448,
+    "brier": 0.07375863281230337
+  },
+  "paths": 256,
+  "student_t_trial": {
+    "markov_weight": 0.1,
+    "distribution_weight": 0.25,
+    "log_loss": 0.23457985084023578,
+    "brier": 0.07377452108136755
+  },
+  "games": 1231,
+  "plays": 3665,
+  "scores": {
+    "candidate": {
+      "log_loss": 0.20549468629149742,
+      "brier": 0.06465401650767386
+    },
+    "previous": {
+      "log_loss": 0.20549468629149742,
+      "brier": 0.06465401650767386
+    },
+    "without_form": {
+      "log_loss": 0.20544494315313683,
+      "brier": 0.06464433155788735
+    },
+    "with_student_t": {
+      "log_loss": 0.20534557023051836,
+      "brier": 0.06467393376428747
+    },
+    "espn": {
+      "log_loss": 0.20997125052284707,
+      "brier": 0.06580102919508868
+    }
+  },
+  "paired": {
+    "previous": {
+      "game_weighted_delta": 0.0,
+      "bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "without_form": {
+      "game_weighted_delta": 4.265193447374607e-05,
+      "bootstrap_95": [
+        -0.00012282943654561227,
+        0.00021284733952917653
+      ]
+    },
+    "with_student_t": {
+      "game_weighted_delta": 0.00015697676145648217,
+      "bootstrap_95": [
+        -0.00039996766061363057,
+        0.0006951804728176654
+      ]
+    },
+    "espn": {
+      "game_weighted_delta": -0.004420933006262764,
+      "bootstrap_95": [
+        -0.00887699946140887,
+        -0.0001665436340546711
+      ]
+    }
+  },
+  "student_t_vs_previous": {
+    "game_weighted_delta": -0.00015697676145648217,
+    "bootstrap_95": [
+      -0.0006951804728176654,
+      0.00039996766061363046
+    ]
+  }
+}

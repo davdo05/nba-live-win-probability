@@ -1,0 +1,572 @@
+{
+  "champion": "1,024-path semi-Markov hybrid; quarter calibration remains a separately tested 256-path bundle",
+  "path_count": 1024,
+  "trials": [
+    {
+      "name": "calibrated_stack_v1",
+      "method": "chronological logistic stacking of direct and semi-Markov forecasts",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "holdout_years": [
+        2022,
+        2024
+      ],
+      "scores": {
+        "2022": {
+          "games": 1230,
+          "plays": 10953,
+          "champion": {
+            "log_loss": 0.4253185161321353,
+            "brier": 0.14167193654154575
+          },
+          "calibrated": {
+            "log_loss": 0.4233591505967552,
+            "brier": 0.14108468911920974
+          },
+          "calibrated_vs_champion": {
+            "game_weighted_delta": -0.0019323245122830916,
+            "bootstrap_95": [
+              -0.003994659784062356,
+              6.805024653263614e-05
+            ]
+          }
+        },
+        "2024": {
+          "games": 1231,
+          "plays": 11006,
+          "champion": {
+            "log_loss": 0.39935868839723987,
+            "brier": 0.1312913574093794
+          },
+          "calibrated": {
+            "log_loss": 0.39962914670285676,
+            "brier": 0.13131717740630325
+          },
+          "calibrated_vs_champion": {
+            "game_weighted_delta": 0.00027272494698095547,
+            "bootstrap_95": [
+              -0.0017089449458460976,
+              0.002224471615183257
+            ]
+          }
+        }
+      },
+      "promoted": false
+    },
+    {
+      "name": "quarter_weights_v1",
+      "method": "chronological quarter-specific direct and semi-Markov blend",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "selected_weights": {
+        "1": 0.35000000000000003,
+        "2": 0.30000000000000004,
+        "3": 0.25,
+        "4": 0.1
+      },
+      "holdout_years": [
+        2022,
+        2024
+      ],
+      "scores": {
+        "2022": {
+          "games": 1230,
+          "plays": 10953,
+          "champion": {
+            "log_loss": 0.4253185161321353,
+            "brier": 0.14167193654154575
+          },
+          "phase_blend": {
+            "log_loss": 0.42568773585793096,
+            "brier": 0.14185720038389577
+          },
+          "phase_blend_vs_champion": {
+            "game_weighted_delta": 0.00036649855423673906,
+            "bootstrap_95": [
+              -0.00027935413228767343,
+              0.0010434291726416011
+            ]
+          }
+        },
+        "2024": {
+          "games": 1231,
+          "plays": 11006,
+          "champion": {
+            "log_loss": 0.39935868839723987,
+            "brier": 0.1312913574093794
+          },
+          "phase_blend": {
+            "log_loss": 0.39991709693513267,
+            "brier": 0.13153171077867395
+          },
+          "phase_blend_vs_champion": {
+            "game_weighted_delta": 0.0005691230512229373,
+            "bootstrap_95": [
+              -5.268680050375215e-05,
+              0.001198880770379356
+            ]
+          }
+        }
+      },
+      "promoted": false
+    },
+    {
+      "name": "quarter_calibration_v1",
+      "method": "quarter-specific logistic calibration of direct and semi-Markov probabilities",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "holdout_years": [
+        2022,
+        2024
+      ],
+      "scores": {
+        "2022": {
+          "games": 1230,
+          "plays": 10953,
+          "champion": {
+            "log_loss": 0.4253185161321353,
+            "brier": 0.14167193654154575
+          },
+          "phase_calibrated": {
+            "log_loss": 0.4229373214985323,
+            "brier": 0.1409624556477104
+          },
+          "phase_calibrated_vs_champion": {
+            "game_weighted_delta": -0.0023509504566729886,
+            "bootstrap_95": [
+              -0.004613799021589021,
+              -0.0002561880014523435
+            ]
+          }
+        },
+        "2024": {
+          "games": 1231,
+          "plays": 11006,
+          "champion": {
+            "log_loss": 0.39935868839723987,
+            "brier": 0.1312913574093794
+          },
+          "phase_calibrated": {
+            "log_loss": 0.39933793177114896,
+            "brier": 0.1312569164007863
+          },
+          "phase_calibrated_vs_champion": {
+            "game_weighted_delta": -2.8506359579396214e-05,
+            "bootstrap_95": [
+              -0.00213584498852832,
+              0.00201161602336862
+            ]
+          }
+        }
+      },
+      "promoted": true
+    },
+    {
+      "name": "quarter_calibration_loso_v1",
+      "method": "leave-one-season-out selection of quarter-wise logistic calibration strength",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "selected": {
+        "strength": 0.3,
+        "leave_one_season_out_log_loss": 0.42777821235273167
+      },
+      "trials": [
+        {
+          "strength": 0.01,
+          "leave_one_season_out_log_loss": 0.4283752380495527
+        },
+        {
+          "strength": 0.03,
+          "leave_one_season_out_log_loss": 0.4278626477270844
+        },
+        {
+          "strength": 0.1,
+          "leave_one_season_out_log_loss": 0.4277783321186788
+        },
+        {
+          "strength": 0.3,
+          "leave_one_season_out_log_loss": 0.42777821235273167
+        },
+        {
+          "strength": 1.0,
+          "leave_one_season_out_log_loss": 0.4277871584746282
+        },
+        {
+          "strength": 3.0,
+          "leave_one_season_out_log_loss": 0.4277912588040883
+        }
+      ],
+      "holdout_years": [
+        2022,
+        2024
+      ],
+      "scores": {
+        "2022": {
+          "games": 1230,
+          "plays": 10953,
+          "champion": {
+            "log_loss": 0.4253185161321353,
+            "brier": 0.14167193654154575
+          },
+          "phase_calibrated": {
+            "log_loss": 0.4229445566801431,
+            "brier": 0.14096545133701946
+          },
+          "phase_calibrated_vs_champion": {
+            "game_weighted_delta": -0.002344110781740131,
+            "bootstrap_95": [
+              -0.004614779871130903,
+              -0.00023971672326457422
+            ]
+          }
+        },
+        "2024": {
+          "games": 1231,
+          "plays": 11006,
+          "champion": {
+            "log_loss": 0.39935868839723987,
+            "brier": 0.1312913574093794
+          },
+          "phase_calibrated": {
+            "log_loss": 0.3993671142185487,
+            "brier": 0.13126744678047722
+          },
+          "phase_calibrated_vs_champion": {
+            "game_weighted_delta": 9.366673453923552e-07,
+            "bootstrap_95": [
+              -0.002113262289790416,
+              0.002040547502617255
+            ]
+          }
+        }
+      },
+      "promoted": false
+    },
+    {
+      "name": "context_stack_v1",
+      "method": "causal 90-second turnovers, offensive rebounds and made threes",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "holdout_years": [
+        2022,
+        2024
+      ],
+      "scores": {
+        "2022": {
+          "games": 1230,
+          "plays": 10953,
+          "champion": {
+            "log_loss": 0.4253185161321353,
+            "brier": 0.14167193654154575
+          },
+          "context_stack": {
+            "log_loss": 0.4233825498285713,
+            "brier": 0.1410639879762142
+          },
+          "context_stack_vs_champion": {
+            "game_weighted_delta": -0.0019010700655393861,
+            "bootstrap_95": [
+              -0.003969521060761726,
+              0.00012977502869691783
+            ]
+          }
+        },
+        "2024": {
+          "games": 1231,
+          "plays": 11006,
+          "champion": {
+            "log_loss": 0.39935868839723987,
+            "brier": 0.1312913574093794
+          },
+          "context_stack": {
+            "log_loss": 0.39961793709414195,
+            "brier": 0.1313310658353378
+          },
+          "context_stack_vs_champion": {
+            "game_weighted_delta": 0.00026478702887709695,
+            "bootstrap_95": [
+              -0.0017022098718864885,
+              0.0022512072149724173
+            ]
+          }
+        }
+      },
+      "promoted": false
+    },
+    {
+      "name": "foul_context_v1",
+      "method": "causal team-foul and pending-free-throw context added to the stack",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "holdout_years": [
+        2022,
+        2024
+      ],
+      "scores": {
+        "2022": {
+          "games": 1230,
+          "plays": 10953,
+          "champion": {
+            "log_loss": 0.4253185161321353,
+            "brier": 0.14167193654154575
+          },
+          "foul_context": {
+            "log_loss": 0.4234415455776367,
+            "brier": 0.14107764146269608
+          },
+          "foul_context_vs_champion": {
+            "game_weighted_delta": -0.001843088743214085,
+            "bootstrap_95": [
+              -0.003917954045947408,
+              0.00020735920349174977
+            ]
+          }
+        },
+        "2024": {
+          "games": 1231,
+          "plays": 11006,
+          "champion": {
+            "log_loss": 0.39935868839723987,
+            "brier": 0.1312913574093794
+          },
+          "foul_context": {
+            "log_loss": 0.40009642971349135,
+            "brier": 0.1314860120523773
+          },
+          "foul_context_vs_champion": {
+            "game_weighted_delta": 0.0007422137097954674,
+            "bootstrap_95": [
+              -0.0012080200665030977,
+              0.0026576550847794487
+            ]
+          }
+        }
+      },
+      "promoted": false
+    },
+    {
+      "name": "monte_carlo_1024_v1",
+      "method": "same frozen model with 1,024 semi-Markov paths instead of 256",
+      "training_years": [
+        2017,
+        2018,
+        2023
+      ],
+      "holdout_years": [
+        2024
+      ],
+      "baseline_256": {
+        "games": 1231,
+        "plays": 11006,
+        "scores": {
+          "hybrid": {
+            "log_loss": 0.39935868839723987,
+            "brier": 0.1312913574093794
+          },
+          "without_form": {
+            "log_loss": 0.3993884631381749,
+            "brier": 0.13131097327968203
+          },
+          "direct": {
+            "log_loss": 0.40012920819632225,
+            "brier": 0.13145297383152071
+          },
+          "espn": {
+            "log_loss": 0.4093029275495436,
+            "brier": 0.13512175922224243
+          }
+        },
+        "difference": {
+          "game_weighted_delta": -0.009882444434529288,
+          "bootstrap_95": [
+            -0.015572948643378833,
+            -0.0043712308122095846
+          ]
+        }
+      },
+      "paths_1024": {
+        "games": 1231,
+        "plays": 11006,
+        "scores": {
+          "hybrid": {
+            "log_loss": 0.39899098976914954,
+            "brier": 0.1311949057044309
+          },
+          "without_form": {
+            "log_loss": 0.3991571027100536,
+            "brier": 0.13125705387914793
+          },
+          "direct": {
+            "log_loss": 0.40012920819632225,
+            "brier": 0.13145297383152071
+          },
+          "espn": {
+            "log_loss": 0.4093029275495436,
+            "brier": 0.13512175922224243
+          }
+        },
+        "difference": {
+          "game_weighted_delta": -0.010252774139386269,
+          "bootstrap_95": [
+            -0.015946802212874166,
+            -0.004792978436658229
+          ]
+        }
+      },
+      "promoted": true
+    },
+    {
+      "name": "precision_calibration_1024_v1",
+      "method": "quarter calibration refit on 1024-path forecasts",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "holdout_years": [
+        2024
+      ],
+      "hybrid": {
+        "log_loss": 0.39899098976914954,
+        "brier": 0.1311949057044309
+      },
+      "calibrated": {
+        "log_loss": 0.3992175412902029,
+        "brier": 0.13122871033198433
+      },
+      "calibrated_vs_hybrid": {
+        "game_weighted_delta": 0.0002211164482843006,
+        "bootstrap_95": [
+          -0.0018590725699407244,
+          0.002266384234926589
+        ]
+      },
+      "promoted": false
+    },
+    {
+      "name": "form_shrinkage_005_120_v1",
+      "method": "Bayesian form shrinkage scale 0.05, half-life 120 seconds",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "holdout_years": [
+        2024
+      ],
+      "scores": {
+        "games": 1231,
+        "plays": 11006,
+        "scores": {
+          "hybrid": {
+            "log_loss": 0.39942778993135974,
+            "brier": 0.13130932290047048
+          },
+          "without_form": {
+            "log_loss": 0.3993884631381749,
+            "brier": 0.13131097327968203
+          },
+          "direct": {
+            "log_loss": 0.40012920819632225,
+            "brier": 0.13145297383152071
+          },
+          "espn": {
+            "log_loss": 0.4093029275495436,
+            "brier": 0.13512175922224243
+          }
+        },
+        "difference": {
+          "game_weighted_delta": -0.009817972081327292,
+          "bootstrap_95": [
+            -0.015528782768015843,
+            -0.004370758042579639
+          ]
+        }
+      },
+      "promoted": false
+    },
+    {
+      "name": "prior_concentration_70_v1",
+      "method": "empirical-Bayes player-zone prior with 70 pseudo-attempts",
+      "training_years": [
+        2017,
+        2018
+      ],
+      "holdout_years": [
+        2022,
+        2024
+      ],
+      "scores": {
+        "2022": {
+          "games": 1230,
+          "plays": 10953,
+          "scores": {
+            "hybrid": {
+              "log_loss": 0.425188522093746,
+              "brier": 0.14161729441813387
+            },
+            "without_form": {
+              "log_loss": 0.4253838238870333,
+              "brier": 0.14172275144378843
+            },
+            "direct": {
+              "log_loss": 0.42736319368131964,
+              "brier": 0.14215425279194746
+            },
+            "espn": {
+              "log_loss": 0.4331249558557756,
+              "brier": 0.14496510435497123
+            }
+          },
+          "difference": {
+            "game_weighted_delta": -0.0078076754484547916,
+            "bootstrap_95": [
+              -0.014111260047006233,
+              -0.0017906940054307151
+            ]
+          }
+        },
+        "2024": {
+          "games": 1231,
+          "plays": 11006,
+          "scores": {
+            "hybrid": {
+              "log_loss": 0.3993494858672826,
+              "brier": 0.1312921909253326
+            },
+            "without_form": {
+              "log_loss": 0.3993884631381749,
+              "brier": 0.13131097327968203
+            },
+            "direct": {
+              "log_loss": 0.40012920819632225,
+              "brier": 0.13145297383152071
+            },
+            "espn": {
+              "log_loss": 0.4093029275495436,
+              "brier": 0.13512175922224243
+            }
+          },
+          "difference": {
+            "game_weighted_delta": -0.009892947245352378,
+            "bootstrap_95": [
+              -0.015531860928105403,
+              -0.004413697217536963
+            ]
+          }
+        }
+      },
+      "promoted": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "final_scores": {
+    "home": 119,
+    "away": 120
+  },
+  "official_final_at": "2026-12-08T03:43:26+00:00",
+  "market": "KXNBAGAME-26DEC07GSWNOP-NOP",
+  "market_status_at_download": "active",
+  "coverage": {
+    "archived_play_state_mismatch": 10,
+    "duplicate_forecast": 7,
+    "rolled_back_game_clock": 3,
+    "espn_missing_at_first_forecast": 1,
+    "at_or_after_official_final": 2
+  },
+  "mean_quote_age_seconds": 31.140591146367967,
+  "overall": {
+    "plays": 132,
+    "model": {
+      "log_loss": 0.6579436942863911,
+      "brier": 0.22499233282694978
+    },
+    "kalshi": {
+      "log_loss": 0.5198156992881577,
+      "brier": 0.16740530303030307
+    },
+    "espn": {
+      "log_loss": 0.5165828439643197,
+      "brier": 0.16614904545454545
+    }
+  },
+  "quote_age_at_most_30s": {
+    "plays": 63,
+    "model": {
+      "log_loss": 0.6821643593479244,
+      "brier": 0.23353525385071494
+    },
+    "kalshi": {
+      "log_loss": 0.5321709255948883,
+      "brier": 0.1727170634920635
+    },
+    "espn": {
+      "log_loss": 0.5398801787783268,
+      "brier": 0.17488482539682534
+    }
+  },
+  "fourth_quarter": {
+    "plays": 50,
+    "model": {
+      "log_loss": 0.9844464346249328,
+      "brier": 0.36921180996148645
+    },
+    "kalshi": {
+      "log_loss": 0.7605767240544072,
+      "brier": 0.28076500000000004
+    },
+    "espn": {
+      "log_loss": 0.8475618033258443,
+      "brier": 0.31501357999999996
+    }
+  }
+}

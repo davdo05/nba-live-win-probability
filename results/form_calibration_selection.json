@@ -1,0 +1,103 @@
+{
+  "selected_form": {
+    "scale": 0.05,
+    "half_life": 120,
+    "mean_log_loss": 0.6583012057795947,
+    "season_log_loss": [
+      0.660340995039263,
+      0.6562614165199265
+    ]
+  },
+  "shot_model_candidates": [
+    {
+      "scale": 0.0,
+      "half_life": 120,
+      "mean_log_loss": 0.6582970218548001,
+      "season_log_loss": [
+        0.6603368123914187,
+        0.6562572313181814
+      ]
+    },
+    {
+      "scale": 0.05,
+      "half_life": 120,
+      "mean_log_loss": 0.6583012057795947,
+      "season_log_loss": [
+        0.660340995039263,
+        0.6562614165199265
+      ]
+    },
+    {
+      "scale": 0.05,
+      "half_life": 360,
+      "mean_log_loss": 0.6583013690397073,
+      "season_log_loss": [
+        0.6603415206533993,
+        0.6562612174260153
+      ]
+    },
+    {
+      "scale": 0.1,
+      "half_life": 120,
+      "mean_log_loss": 0.6583144867487005,
+      "season_log_loss": [
+        0.6603542732848281,
+        0.656274700212573
+      ]
+    },
+    {
+      "scale": 0.1,
+      "half_life": 360,
+      "mean_log_loss": 0.6583163541116932,
+      "season_log_loss": [
+        0.6603575705355695,
+        0.6562751376878168
+      ]
+    },
+    {
+      "scale": 0.2,
+      "half_life": 120,
+      "mean_log_loss": 0.6583779774644396,
+      "season_log_loss": [
+        0.6604177694335478,
+        0.6563381854953313
+      ]
+    },
+    {
+      "scale": 0.2,
+      "half_life": 360,
+      "mean_log_loss": 0.6584033330589423,
+      "season_log_loss": [
+        0.660448556900599,
+        0.6563581092172857
+      ]
+    },
+    {
+      "scale": 0.3,
+      "half_life": 120,
+      "mean_log_loss": 0.6585166505934493,
+      "season_log_loss": [
+        0.6605565080883243,
+        0.6564767930985743
+      ]
+    },
+    {
+      "scale": 0.3,
+      "half_life": 360,
+      "mean_log_loss": 0.6586302888377074,
+      "season_log_loss": [
+        0.6606814551532524,
+        0.6565791225221624
+      ]
+    }
+  ],
+  "selection_years": [
+    2017,
+    2018
+  ],
+  "live_selection": {
+    "variant": "markov_substitutions",
+    "simulation_weight": 0.5,
+    "log_loss": 0.2346661842659109
+  }
+}

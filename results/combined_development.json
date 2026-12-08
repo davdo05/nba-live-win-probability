@@ -1,0 +1,58 @@
+{
+  "purpose": "Exploratory ablation on the already inspected 2025\u201326 season",
+  "games": 1230,
+  "plays": 3690,
+  "simulator_weight": 0.25,
+  "scores": {
+    "score_model": {
+      "log_loss": 0.20140764652870202,
+      "brier": 0.06434357509594876
+    },
+    "markov_blend": {
+      "log_loss": 0.20178200049412745,
+      "brier": 0.06447239638659345
+    },
+    "bayesian_markov_blend": {
+      "log_loss": 0.2018177151982932,
+      "brier": 0.06450106806005382
+    }
+  },
+  "paired": {
+    "add_simulator": {
+      "game_weighted_delta": 0.0003743539654254459,
+      "bootstrap_95": [
+        -0.0004361338816304389,
+        0.0011822765414830681
+      ]
+    },
+    "add_bayesian_filter": {
+      "game_weighted_delta": 3.571470416573237e-05,
+      "bootstrap_95": [
+        -0.0002142395664181381,
+        0.0002905874793864555
+      ]
+    }
+  },
+  "espn_matched": {
+    "games": 160,
+    "plays": 480,
+    "scores": {
+      "score_model": {
+        "log_loss": 0.18488103312293405,
+        "brier": 0.05947387649140741
+      },
+      "markov_blend": {
+        "log_loss": 0.18518327724828584,
+        "brier": 0.05947549713873301
+      },
+      "bayesian_markov_blend": {
+        "log_loss": 0.18528147612635432,
+        "brier": 0.05952959691599404
+      },
+      "espn": {
+        "log_loss": 0.1888195614908059,
+        "brier": 0.06004320208333334
+      }
+    }
+  }
+}

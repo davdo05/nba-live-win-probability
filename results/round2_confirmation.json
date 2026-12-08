@@ -1,0 +1,33 @@
+{
+  "candidate": "regularized logistic and Student-t score model",
+  "score_distribution_weight": 0.75,
+  "nominal_alpha": 0.0125,
+  "games": 1228,
+  "plays": 3664,
+  "potential_games": 1229,
+  "first_game": "2022-10-18",
+  "last_game": "2023-04-09",
+  "freeze_sha256": "79ede508e5d0af9c2f7c6b1c9e0a7451e24e838f2f11eff8149aeb8739ac353b",
+  "scores": {
+    "candidate": {
+      "log_loss": 0.24112958234098245,
+      "brier": 0.0757508563051132
+    },
+    "espn": {
+      "log_loss": 0.24520116309929527,
+      "brier": 0.07689389792576419
+    }
+  },
+  "paired": {
+    "delta_log_loss": -0.0040888297593959354,
+    "interval_95": [
+      -0.006648679748778055,
+      -0.001584214718915448
+    ],
+    "interval_sequential": [
+      -0.0073353235115162785,
+      -0.0008862486253974489
+    ]
+  },
+  "beats_espn": true
+}

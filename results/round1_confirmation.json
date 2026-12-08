@@ -1,0 +1,31 @@
+{
+  "candidate": "diffusion_situational",
+  "first_game": "2026-10-20",
+  "last_game": "2026-12-05",
+  "games": 321,
+  "plays": 946,
+  "potential_games": 329,
+  "freeze_sha256": "4dacce9817f6cf0abb2d9245e228ae0dc0d67ed5dc8ae8111032c3f88aa80f23",
+  "scores": {
+    "candidate": {
+      "log_loss": 0.18796537908164052,
+      "brier": 0.05919484261096147
+    },
+    "espn": {
+      "log_loss": 0.19167370967787434,
+      "brier": 0.05979043234672305
+    }
+  },
+  "paired": {
+    "delta_log_loss": -0.00413812008942367,
+    "interval_95": [
+      -0.010665507290353085,
+      0.002223833333719846
+    ],
+    "interval_sequential": [
+      -0.011676883540179747,
+      0.003231255623579161
+    ]
+  },
+  "beats_espn": false
+}

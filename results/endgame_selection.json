@@ -1,0 +1,105 @@
+{
+  "selected": {
+    "markov_weight": 0.1,
+    "distribution_weight": 0.0,
+    "log_loss": 0.23451663074365448,
+    "brier": 0.07375863281230337
+  },
+  "trials": [
+    {
+      "markov_weight": 0.1,
+      "distribution_weight": 0.0,
+      "log_loss": 0.23451663074365448,
+      "brier": 0.07375863281230337
+    },
+    {
+      "markov_weight": 0.1,
+      "distribution_weight": 0.25,
+      "log_loss": 0.23457985084023578,
+      "brier": 0.07377452108136755
+    },
+    {
+      "markov_weight": 0.25,
+      "distribution_weight": 0.0,
+      "log_loss": 0.23460781908458606,
+      "brier": 0.07379006224766949
+    },
+    {
+      "markov_weight": 0.25,
+      "distribution_weight": 0.25,
+      "log_loss": 0.23478429215306046,
+      "brier": 0.07383737703109218
+    },
+    {
+      "markov_weight": 0.1,
+      "distribution_weight": 0.5,
+      "log_loss": 0.23488355565795244,
+      "brier": 0.07384224210788917
+    },
+    {
+      "markov_weight": 0.25,
+      "distribution_weight": 0.5,
+      "log_loss": 0.2351311734219426,
+      "brier": 0.07392068678497143
+    },
+    {
+      "markov_weight": 0.5,
+      "distribution_weight": 0.0,
+      "log_loss": 0.235376530282511,
+      "brier": 0.07401859759714322
+    },
+    {
+      "markov_weight": 0.1,
+      "distribution_weight": 0.75,
+      "log_loss": 0.2354558225572512,
+      "brier": 0.07396179589186822
+    },
+    {
+      "markov_weight": 0.5,
+      "distribution_weight": 0.25,
+      "log_loss": 0.23563995142029528,
+      "brier": 0.07408800140742783
+    },
+    {
+      "markov_weight": 0.25,
+      "distribution_weight": 0.75,
+      "log_loss": 0.2356723580611987,
+      "brier": 0.07403999150930725
+    },
+    {
+      "markov_weight": 0.5,
+      "distribution_weight": 0.5,
+      "log_loss": 0.2359878923957571,
+      "brier": 0.07417340298235983
+    },
+    {
+      "markov_weight": 0.1,
+      "distribution_weight": 1.0,
+      "log_loss": 0.23638682182728263,
+      "brier": 0.07413318243330473
+    },
+    {
+      "markov_weight": 0.5,
+      "distribution_weight": 0.75,
+      "log_loss": 0.2364343953098275,
+      "brier": 0.07427480232193917
+    },
+    {
+      "markov_weight": 0.25,
+      "distribution_weight": 1.0,
+      "log_loss": 0.23647367231574654,
+      "brier": 0.07419529120409961
+    },
+    {
+      "markov_weight": 0.5,
+      "distribution_weight": 1.0,
+      "log_loss": 0.2370127088612753,
+      "brier": 0.07439219942616586
+    }
+  ],
+  "years": [
+    2017,
+    2018
+  ],
+  "paths": 256
+}

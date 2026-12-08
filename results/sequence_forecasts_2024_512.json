@@ -1,0 +1,12 @@
+{
+  "attempts": 234061,
+  "static": {
+    "log_loss": 0.6357413882486745,
+    "brier": 0.22231568179361783
+  },
+  "bayesian": {
+    "log_loss": 0.6361009975190909,
+    "brier": 0.22247734482152237
+  },
+  "substitution_signal_nonzero": 3959
+}

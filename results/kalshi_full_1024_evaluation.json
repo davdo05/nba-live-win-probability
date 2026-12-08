@@ -1,0 +1,84 @@
+{
+  "protocol": "retrospective, last one-minute home bid/ask midpoint at or before ESPN play wallclock",
+  "panel": "full",
+  "seasons": {
+    "2027": {
+      "candidate_games": 329,
+      "coverage": {
+        "matched": 329
+      },
+      "scores": {
+        "games": 329,
+        "plays": 2721,
+        "mean_quote_age_seconds": 29.328555678059537,
+        "model": {
+          "log_loss": 0.4111318207070328,
+          "brier": 0.13849560013572176
+        },
+        "kalshi": {
+          "log_loss": 0.4118594948981448,
+          "brier": 0.13771437890481442
+        },
+        "model_minus_kalshi": {
+          "game_weighted_delta": -0.0016243274735631905,
+          "bootstrap_95": [
+            -0.009270156495401319,
+            0.006742198446402605
+          ]
+        },
+        "three_way": {
+          "games": 329,
+          "plays": 2721,
+          "model": {
+            "log_loss": 0.4111318207070328,
+            "brier": 0.13849560013572176
+          },
+          "kalshi": {
+            "log_loss": 0.4118594948981448,
+            "brier": 0.13771437890481442
+          },
+          "espn": {
+            "log_loss": 0.4119410665475854,
+            "brier": 0.138285598676957
+          }
+        }
+      }
+    }
+  },
+  "scores": {
+    "games": 329,
+    "plays": 2721,
+    "mean_quote_age_seconds": 29.328555678059537,
+    "model": {
+      "log_loss": 0.4111318207070328,
+      "brier": 0.13849560013572176
+    },
+    "kalshi": {
+      "log_loss": 0.4118594948981448,
+      "brier": 0.13771437890481442
+    },
+    "model_minus_kalshi": {
+      "game_weighted_delta": -0.0016243274735631905,
+      "bootstrap_95": [
+        -0.009270156495401319,
+        0.006742198446402605
+      ]
+    },
+    "three_way": {
+      "games": 329,
+      "plays": 2721,
+      "model": {
+        "log_loss": 0.4111318207070328,
+        "brier": 0.13849560013572176
+      },
+      "kalshi": {
+        "log_loss": 0.4118594948981448,
+        "brier": 0.13771437890481442
+      },
+      "espn": {
+        "log_loss": 0.4119410665475854,
+        "brier": 0.138285598676957
+      }
+    }
+  }
+}

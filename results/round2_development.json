@@ -1,0 +1,14 @@
+{
+  "score_distribution_weight": 0.75,
+  "validation_log_loss": {
+    "0.0": 0.2188951212708602,
+    "0.25": 0.2180381278201965,
+    "0.5": 0.21744502791434392,
+    "0.75": 0.21712769963773101,
+    "1.0": 0.21714705345675595
+  },
+  "validation_season": 2022,
+  "confirmation_season": 2023,
+  "nominal_alpha": 0.0125,
+  "freeze_sha256": "79ede508e5d0af9c2f7c6b1c9e0a7451e24e838f2f11eff8149aeb8739ac353b"
+}

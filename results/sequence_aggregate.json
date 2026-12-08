@@ -1,0 +1,61 @@
+{
+  "games": 4280,
+  "plays": 12839,
+  "scores": {
+    "candidate": {
+      "log_loss": 0.22399544608921554,
+      "brier": 0.07109847009328592
+    },
+    "no_bayesian": {
+      "log_loss": 0.2239857540700674,
+      "brier": 0.07110037301122021
+    },
+    "direct": {
+      "log_loss": 0.22464275026061417,
+      "brier": 0.07130406811738275
+    }
+  },
+  "bayesian_increment": {
+    "game_weighted_delta": 9.691264318015596e-06,
+    "bootstrap_95": [
+      -0.00029771410085438005,
+      0.00030800315878091235
+    ]
+  },
+  "espn": {
+    "games": 2936,
+    "plays": 8740,
+    "scores": {
+      "candidate": {
+        "log_loss": 0.22810626804277787,
+        "brier": 0.0721373746766696
+      },
+      "no_bayesian": {
+        "log_loss": 0.22807268135128198,
+        "brier": 0.07213799877272467
+      },
+      "direct": {
+        "log_loss": 0.2283858961905655,
+        "brier": 0.0723133951479761
+      },
+      "espn": {
+        "log_loss": 0.23194929593618344,
+        "brier": 0.07311802048054919
+      }
+    },
+    "difference": {
+      "game_weighted_delta": -0.003973211489252476,
+      "bootstrap_95": [
+        -0.006596684279055942,
+        -0.001498345941807128
+      ]
+    }
+  },
+  "years": [
+    2019,
+    2023,
+    2026,
+    2027
+  ],
+  "scope": "Retrospective aggregation of the fixed Bayesian semi-Markov policy across available matched archives."
+}

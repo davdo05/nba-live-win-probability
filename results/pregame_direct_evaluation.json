@@ -1,0 +1,289 @@
+{
+  "method": "paired chronological replay; original coefficients, model, and blend weights",
+  "neutral_games_excluded": 6,
+  "seasons": {
+    "2025": {
+      "games": 86,
+      "plays": 716,
+      "scores": {
+        "frozen_elo": {
+          "log_loss": 0.5166191760679976,
+          "brier": 0.17284536062702127
+        },
+        "rolling_elo": {
+          "log_loss": 0.5208176689233233,
+          "brier": 0.17399033476688303
+        },
+        "archived_spread": {
+          "log_loss": 0.5417075951384737,
+          "brier": 0.17902607651842378
+        },
+        "kalshi": {
+          "log_loss": 0.5312596450072902,
+          "brier": 0.17743928072625698
+        },
+        "espn": {
+          "log_loss": 0.5251827032246705,
+          "brier": 0.17507629189944135
+        }
+      },
+      "log_loss_deltas_vs_frozen": {
+        "rolling_elo": {
+          "game_weighted_delta": 0.003230273383993371,
+          "bootstrap_95": [
+            -0.017794857624384736,
+            0.02459595703108059
+          ]
+        },
+        "archived_spread": {
+          "game_weighted_delta": 0.021936683563855457,
+          "bootstrap_95": [
+            -0.023791876007199723,
+            0.07265515228745686
+          ]
+        },
+        "kalshi": {
+          "game_weighted_delta": 0.012244349189325758,
+          "bootstrap_95": [
+            -0.025334368637853044,
+            0.05263600857891197
+          ]
+        },
+        "espn": {
+          "game_weighted_delta": 0.006092316000530729,
+          "bootstrap_95": [
+            -0.019447665708018903,
+            0.03301792604276576
+          ]
+        }
+      },
+      "games_with_archived_spread": 86
+    },
+    "2026": {
+      "games": 1297,
+      "plays": 11268,
+      "scores": {
+        "frozen_elo": {
+          "log_loss": 0.43691225385514487,
+          "brier": 0.14764980236344893
+        },
+        "rolling_elo": {
+          "log_loss": 0.41839540193739905,
+          "brier": 0.13995087848427573
+        },
+        "archived_spread": {
+          "log_loss": 0.402340085768238,
+          "brier": 0.13391474037464246
+        },
+        "kalshi": {
+          "log_loss": 0.40432271522268887,
+          "brier": 0.1344935969116081
+        },
+        "espn": {
+          "log_loss": 0.41127598285438377,
+          "brier": 0.13713988968761093
+        }
+      },
+      "log_loss_deltas_vs_frozen": {
+        "rolling_elo": {
+          "game_weighted_delta": -0.018283698389297665,
+          "bootstrap_95": [
+            -0.024211931963996118,
+            -0.012256460463525005
+          ]
+        },
+        "archived_spread": {
+          "game_weighted_delta": -0.03451376487956694,
+          "bootstrap_95": [
+            -0.0468543213024443,
+            -0.021442388209579114
+          ]
+        },
+        "kalshi": {
+          "game_weighted_delta": -0.033010512813964374,
+          "bootstrap_95": [
+            -0.04451304825831142,
+            -0.021274873480114247
+          ]
+        },
+        "espn": {
+          "game_weighted_delta": -0.02532525097652853,
+          "bootstrap_95": [
+            -0.034437787762935955,
+            -0.015792018116880985
+          ]
+        }
+      },
+      "games_with_archived_spread": 1297
+    },
+    "2027": {
+      "games": 328,
+      "plays": 2712,
+      "scores": {
+        "frozen_elo": {
+          "log_loss": 0.44265431325803023,
+          "brier": 0.15094014655420387
+        },
+        "rolling_elo": {
+          "log_loss": 0.43286547196348946,
+          "brier": 0.14705047024805631
+        },
+        "archived_spread": {
+          "log_loss": 0.4103264888207704,
+          "brier": 0.1381660142464512
+        },
+        "kalshi": {
+          "log_loss": 0.41288321900770397,
+          "brier": 0.13811784660766963
+        },
+        "espn": {
+          "log_loss": 0.4130844711935284,
+          "brier": 0.13871117883480824
+        }
+      },
+      "log_loss_deltas_vs_frozen": {
+        "rolling_elo": {
+          "game_weighted_delta": -0.009515173443159166,
+          "bootstrap_95": [
+            -0.014412640985517755,
+            -0.0045535553168158235
+          ]
+        },
+        "archived_spread": {
+          "game_weighted_delta": -0.02631414087756847,
+          "bootstrap_95": [
+            -0.04440133802721595,
+            -0.008019721704542349
+          ]
+        },
+        "kalshi": {
+          "game_weighted_delta": -0.025415547897032494,
+          "bootstrap_95": [
+            -0.04330172494336076,
+            -0.008036660210452268
+          ]
+        },
+        "espn": {
+          "game_weighted_delta": -0.027055735389241473,
+          "bootstrap_95": [
+            -0.04191730081856632,
+            -0.011664204467025475
+          ]
+        }
+      },
+      "games_with_archived_spread": 328
+    }
+  },
+  "overall": {
+    "games": 1711,
+    "plays": 14696,
+    "scores": {
+      "frozen_elo": {
+        "log_loss": 0.4418552738201032,
+        "brier": 0.1494845487680519
+      },
+      "rolling_elo": {
+        "log_loss": 0.42605579749215405,
+        "brier": 0.14291946473643416
+      },
+      "archived_spread": {
+        "log_loss": 0.4106039849100151,
+        "brier": 0.13689712819577016
+      },
+      "kalshi": {
+        "log_loss": 0.4120869318796524,
+        "brier": 0.13725476149972782
+      },
+      "espn": {
+        "log_loss": 0.4171593410580368,
+        "brier": 0.13927814500544367
+      }
+    },
+    "log_loss_deltas_vs_frozen": {
+      "rolling_elo": {
+        "game_weighted_delta": -0.015521408643630538,
+        "bootstrap_95": [
+          -0.02014502859737558,
+          -0.010571909070497822
+        ]
+      },
+      "archived_spread": {
+        "game_weighted_delta": -0.030104521607334435,
+        "bootstrap_95": [
+          -0.04086700331956835,
+          -0.019685510969016985
+        ]
+      },
+      "kalshi": {
+        "game_weighted_delta": -0.02927990695479628,
+        "bootstrap_95": [
+          -0.03883243092152242,
+          -0.01956192093549687
+        ]
+      },
+      "espn": {
+        "game_weighted_delta": -0.024077844855746967,
+        "bootstrap_95": [
+          -0.031713889678903096,
+          -0.016006377714934756
+        ]
+      }
+    }
+  },
+  "fourth_quarter": {
+    "games": 1681,
+    "plays": 4822,
+    "scores": {
+      "frozen_elo": {
+        "log_loss": 0.21636496625361354,
+        "brier": 0.06900136431195592
+      },
+      "rolling_elo": {
+        "log_loss": 0.21599330666521718,
+        "brier": 0.0688330647318613
+      },
+      "archived_spread": {
+        "log_loss": 0.2140741469166398,
+        "brier": 0.0681692820468319
+      },
+      "kalshi": {
+        "log_loss": 0.2255206752630404,
+        "brier": 0.07131185711323103
+      },
+      "espn": {
+        "log_loss": 0.21754025797791743,
+        "brier": 0.0692557463708005
+      }
+    },
+    "log_loss_deltas_vs_frozen": {
+      "rolling_elo": {
+        "game_weighted_delta": -0.0003201120453417936,
+        "bootstrap_95": [
+          -0.0015694215569079571,
+          0.0009365463297381698
+        ]
+      },
+      "archived_spread": {
+        "game_weighted_delta": -0.002198161252571102,
+        "bootstrap_95": [
+          -0.005204867543065021,
+          0.0007020544310177132
+        ]
+      },
+      "kalshi": {
+        "game_weighted_delta": 0.009066204301470615,
+        "bootstrap_95": [
+          0.003574974468652237,
+          0.014161691289703609
+        ]
+      },
+      "espn": {
+        "game_weighted_delta": 0.0011824873586926573,
+        "bootstrap_95": [
+          -0.0017445986300050247,
+          0.00409160345842036
+        ]
+      }
+    }
+  }
+}

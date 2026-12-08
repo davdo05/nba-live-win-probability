@@ -1,0 +1,37 @@
+{
+  "401937106": {
+    "id": "401937106",
+    "date": "2026-12-07",
+    "game": "Warriors at Pelicans",
+    "home": "Pelicans",
+    "away": "Warriors",
+    "log": "prospective_401937106.jsonl",
+    "schedule_status": "Final",
+    "complete": true,
+    "market_archive": "prospective_401937106_kalshi_matched.csv"
+  },
+  "401937079": {
+    "id": "401937079",
+    "date": "2026-12-08",
+    "game": "Boston Celtics at Atlanta Hawks",
+    "home": "Atlanta Hawks",
+    "away": "Boston Celtics",
+    "tip": "2026-12-09T00:00Z",
+    "log": "rolling_401937079.jsonl",
+    "kalshi_ticker": "KXNBAGAME-26DEC08BOSATL-ATL",
+    "schedule_status": "Scheduled",
+    "complete": false
+  },
+  "401937080": {
+    "id": "401937080",
+    "date": "2026-12-08",
+    "game": "San Antonio Spurs at Memphis Grizzlies",
+    "home": "Memphis Grizzlies",
+    "away": "San Antonio Spurs",
+    "tip": "2026-12-09T02:30Z",
+    "log": "rolling_401937080.jsonl",
+    "kalshi_ticker": "KXNBAGAME-26DEC08SASMEM-MEM",
+    "schedule_status": "Scheduled",
+    "complete": false
+  }
+}

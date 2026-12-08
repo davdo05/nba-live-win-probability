@@ -1,0 +1,82 @@
+{
+  "games": 1138,
+  "plays": 3414,
+  "scores": {
+    "candidate": {
+      "log_loss": 0.25190383087569596,
+      "brier": 0.08030341868699481
+    },
+    "no_bayesian": {
+      "log_loss": 0.2518735244579014,
+      "brier": 0.0802917056792003
+    },
+    "direct": {
+      "log_loss": 0.25396307585524686,
+      "brier": 0.08087965485429631
+    }
+  },
+  "bayesian_increment": {
+    "game_weighted_delta": 3.0306417794581094e-05,
+    "bootstrap_95": [
+      -2.6237404131983327e-06,
+      8.482007379187326e-05
+    ]
+  },
+  "espn": {
+    "games": 1054,
+    "plays": 3152,
+    "scores": {
+      "candidate": {
+        "log_loss": 0.2571081846115644,
+        "brier": 0.08208671164701016
+      },
+      "no_bayesian": {
+        "log_loss": 0.2570753590689405,
+        "brier": 0.08207402503260329
+      },
+      "direct": {
+        "log_loss": 0.25898654661736986,
+        "brier": 0.08256981445694402
+      },
+      "espn": {
+        "log_loss": 0.25940223170544335,
+        "brier": 0.0829423140862944
+      }
+    },
+    "difference": {
+      "game_weighted_delta": -0.002383378523649075,
+      "bootstrap_95": [
+        -0.007243307585846776,
+        0.0024544755914373594
+      ]
+    }
+  },
+  "year": 2020,
+  "shooting": {
+    "attempts": 201838,
+    "static": {
+      "log_loss": 0.6431893459173397,
+      "brier": 0.22574618100527272
+    },
+    "bayesian": {
+      "log_loss": 0.6431919269306247,
+      "brier": 0.2257473564039287
+    },
+    "substitution_signal_nonzero": 3414
+  },
+  "filter_parameters": {
+    "scale": 0.05,
+    "half_life": 120,
+    "mean_log_loss": 0.6583012057795947,
+    "season_log_loss": [
+      0.660340995039263,
+      0.6562614165199265
+    ]
+  },
+  "paths_per_state": 512,
+  "selected_on": [
+    2017,
+    2018
+  ],
+  "benchmark_scope": "new to this evaluation"
+}

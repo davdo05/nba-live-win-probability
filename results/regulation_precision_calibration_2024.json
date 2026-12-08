@@ -1,0 +1,32 @@
+{
+  "method": "quarter calibration refit on 1024-path forecasts",
+  "training_years": [
+    2017,
+    2018
+  ],
+  "holdout_year": 2024,
+  "games": 1231,
+  "plays": 11006,
+  "hybrid": {
+    "log_loss": 0.39899098976914954,
+    "brier": 0.1311949057044309
+  },
+  "calibrated": {
+    "log_loss": 0.3992175412902029,
+    "brier": 0.13122871033198433
+  },
+  "calibrated_vs_hybrid": {
+    "game_weighted_delta": 0.0002211164482843006,
+    "bootstrap_95": [
+      -0.0018590725699407244,
+      0.002266384234926589
+    ]
+  },
+  "calibrated_vs_espn": {
+    "game_weighted_delta": -0.010031657691101968,
+    "bootstrap_95": [
+      -0.015529697846104603,
+      -0.004853688836858272
+    ]
+  }
+}

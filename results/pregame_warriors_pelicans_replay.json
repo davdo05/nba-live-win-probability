@@ -1,0 +1,9 @@
+{
+  "game_id": 401937106,
+  "plays": 132,
+  "simulation_paths": 1024,
+  "source": "Final ESPN play stream replayed through each matched play ID",
+  "rolling_ratings_use_games_through": "2026-12-05",
+  "frozen_elo": {"log_loss": 0.6586532343624896, "brier": 0.225370234636382},
+  "rolling_elo": {"log_loss": 0.6309202763554659, "brier": 0.21320786353919663}
+}
