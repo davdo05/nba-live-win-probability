@@ -14,4 +14,4 @@ The trained model for the 2026–27 season is at `results/live_regulation_2027.j
 - `data.py`, `archive.py`, and `regulation_archive.py` build historical shooting, possession, and checkpoint data from play-by-play.
 - `regulation.py` trains and evaluates the full-game model. `evaluate.py` computes log loss, Brier scores, and paired game-level intervals.
 - `recursive_optimize.py` and the experiment scripts run historical comparisons. `results/optimization_ledger.json` records the optimization trials.
-- `test_models.py` covers core model and scoring behavior. The [research paper](research-paper.pdf) describes the methods, results, and outstanding live benchmark.
+- `test_models.py` covers core model and scoring behavior. The [research paper](research-paper.md) describes the methods, results, and outstanding live benchmark.

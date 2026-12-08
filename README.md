@@ -21,7 +21,7 @@ Lower is better. Each row compares all three forecasts on the same plays.
 
 The historical model used archived pregame spreads and matched Kalshi's last completed one-minute quote interval to each play timestamp. The paired, game-level 95% interval for model minus Kalshi log loss was **−0.00529 to +0.00150** overall and **−0.01558 to −0.00690** in the fourth quarter. The initial live pilot used frozen preseason Elo. [Historical benchmark](results/kalshi_full_1024_archive_evaluation.json) · [Live pilot](results/prospective_401937106_kalshi_score.json)
 
-In a separate pregame-input ablation across **1,711 games and 14,696 plays**, rolling Elo reduced log loss from **0.44154 to 0.42660** and Brier score from **0.14943 to 0.14323** versus preseason Elo. The paired 95% log-loss interval was **−0.01911 to −0.00983**. [Elo backtest](results/pregame_hybrid_evaluation.json) · [Research paper](docs/research-paper.pdf)
+In a separate pregame-input ablation across **1,711 games and 14,696 plays**, rolling Elo reduced log loss from **0.44154 to 0.42660** and Brier score from **0.14943 to 0.14323** versus preseason Elo. The paired 95% log-loss interval was **−0.01911 to −0.00983**. [Elo backtest](results/pregame_hybrid_evaluation.json) · [Read the research paper](docs/research-paper.md)
 
 ## Run
 
