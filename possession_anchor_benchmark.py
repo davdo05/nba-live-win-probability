@@ -20,7 +20,7 @@ from regulation import SIMULATION_FIELDS, shooting_forms, train
 from regulation_archive import opening_possessions
 
 
-MODEL_NAMES = ("possession_anchor", "output_anchor", "rolling_elo", "espn", "kalshi")
+MODEL_NAMES = ("possession_anchor", "spread_possession_anchor", "output_anchor", "rolling_elo", "espn", "kalshi")
 CORE_URL = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{0}/competitions/{0}/predictor"
 
 
@@ -90,8 +90,9 @@ def opening_state(payload, edge):
     return state
 
 
-def hybrid(bundle, states, forms, paths, weights):
-    states = states.assign(game_spread_available=False)
+def hybrid(bundle, states, forms, paths, weights, use_spread=False):
+    if not use_spread:
+        states = states.assign(game_spread_available=False)
     direct = bundle["direct"].predict_proba(features(states, "diffusion_spread"))[:, 1]
     simulated = bundle["regulation"].predict(states[SIMULATION_FIELDS], forms, paths)
     weight = np.where(states.period.lt(4), weights["early"], weights["late"])
@@ -181,6 +182,15 @@ def season_panel(args, year, market, weights):
     # Both passes use identical play order and per-batch seeds.
     rows["rolling_elo"] = hybrid(bundle, rows, forms, args.paths, weights)
     rows["possession_anchor"] = hybrid(bundle, rows.assign(elo_edge=rows.effective_elo), forms, args.paths, weights)
+    # The spread is used only when it exists. The BPI-implied point estimate
+    # supplies the fallback, preserving the live model's no-spread behavior.
+    bpi_points = rows.effective_elo * 1.1 / 50
+    spread = rows.home_team_spread.where(rows.game_spread_available, bpi_points)
+    rows["spread_possession_anchor"] = hybrid(
+        bundle,
+        rows.assign(elo_edge=spread / 1.1 * 50, home_team_spread=spread,
+                    game_spread_available=True),
+        forms, args.paths, weights, use_spread=True)
     rows["output_anchor"] = [
         anchored_probability(r.rolling_elo, r.opening_probability, r.prior, r.remaining)
         for r in rows.itertuples()

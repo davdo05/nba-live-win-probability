@@ -85,7 +85,7 @@ def read_plays(payload, through=None):
     return pd.DataFrame(rows)
 
 
-def forecast(model, payload, through=None, spread=None, paths=4096):
+def forecast(model, payload, through=None, spread=None, paths=4096, elo_edge_override=None):
     plays = read_plays(payload, through)
     if plays.empty:
         return {"status": "awaiting_play"}
@@ -111,7 +111,8 @@ def forecast(model, payload, through=None, spread=None, paths=4096):
     state["offense_home"] = -1 if pd.isna(offense) else int(offense == current.home_team_id)
     ratings = model["ratings"]
     home_bonus = 0 if competition.get("neutralSite") else 60
-    state["elo_edge"] = ratings.get(current.home_team_id, 1500.) - ratings.get(current.away_team_id, 1500.) + home_bonus
+    state["elo_edge"] = (ratings.get(current.home_team_id, 1500.) - ratings.get(current.away_team_id, 1500.) + home_bonus
+                          if elo_edge_override is None else elo_edge_override)
     # Spread is optional and must be supplied as a pre-tip home advantage in points.
     state["home_team_spread"] = np.nan if spread is None else spread
     state["game_spread_available"] = spread is not None
@@ -162,6 +163,30 @@ def market_quote(ticker):
         return {}
     return {"kalshi_probability": (bid + ask) / 2, "kalshi_bid": bid, "kalshi_ask": ask,
             "kalshi_ticker": ticker}
+
+
+def pickcenter_home_spread(payload):
+    """Return the signed home spread from an ESPN pickcenter quote."""
+    competition = payload["header"]["competitions"][0]
+    teams = {row["homeAway"]: str(row["team"]["id"]) for row in competition["competitors"]}
+    for quote in payload.get("pickcenter", []):
+        try:
+            spread = abs(float(quote["spread"]))
+            home = quote["homeTeamOdds"]
+            away = quote["awayTeamOdds"]
+            if str(home["teamId"]) != teams["home"] or str(away["teamId"]) != teams["away"]:
+                continue
+            if bool(home.get("favorite")) == bool(away.get("favorite")):
+                continue
+            return spread if home.get("favorite") else -spread
+        except (KeyError, TypeError, ValueError):
+            continue
+    return None
+
+
+def probability_to_elo_edge(probability):
+    probability = float(np.clip(probability, 1e-5, 1 - 1e-5))
+    return 400.0 * np.log10(probability / (1 - probability))
 
 
 def apply_pregame_prior(model, payload, result, prior, opening_probability, paths):
@@ -251,6 +276,23 @@ def serve(args):
                 if prior is not None:
                     result, opening_probability = apply_pregame_prior(
                         model, payload, result, prior, opening_probability, args.paths)
+            if args.shadow_spread and prior is not None and result["status"] == "forecast":
+                spread = pickcenter_home_spread(payload)
+                if spread is not None:
+                    bpi_edge = probability_to_elo_edge(prior[0])
+                    spread_edge = spread / 1.1 * 50.0
+                    spread_weight = args.shadow_spread_weight
+                    combined_edge = ((1 - spread_weight) * bpi_edge
+                                     + spread_weight * spread_edge)
+                    combined_spread = combined_edge / 50.0 * 1.1
+                    shadow = forecast(model, payload, args.through, combined_spread, args.paths,
+                                      elo_edge_override=combined_edge)
+                    result.update({"spread_shadow_probability": shadow["home_probability"],
+                                   "spread_shadow_spread": spread,
+                                   "spread_shadow_edge": combined_edge,
+                                   "spread_shadow_weight": spread_weight,
+                                   "spread_shadow_source": "espn_pickcenter",
+                                   "spread_shadow_observed_at": received})
             market_time = None
             if args.kalshi_ticker and result["status"] in {"pregame", "forecast"}:
                 try:
@@ -295,6 +337,10 @@ if __name__ == "__main__":
     live.add_argument("--rolling-elo", action="store_true", help="Freeze updated Elo using earlier completed games.")
     live.add_argument("--espn-pregame-prior", action="store_true",
                       help="Anchor the live model to ESPN's Matchup Predictor captured before tipoff.")
+    live.add_argument("--shadow-spread", action="store_true",
+                      help="Log a BPI-plus-spread possession candidate without replacing the main forecast.")
+    live.add_argument("--shadow-spread-weight", type=float, default=1.0,
+                      help="Weight on the signed pre-tip spread in the shadow strength edge.")
     local_ratings = Path(".data/regulation_v1")
     live.add_argument("--ratings-archive", type=Path,
                       default=local_ratings if local_ratings.is_dir() else Path("data/ratings"))
@@ -307,6 +353,8 @@ if __name__ == "__main__":
     if args.command == "train":
         print(json.dumps(train(args.cache, args.season, args.model)))
     else:
+        if not 0 <= args.shadow_spread_weight <= 1:
+            parser.error("--shadow-spread-weight must be between 0 and 1.")
         if args.espn_pregame_prior and (not args.rolling_elo or args.pregame_home_advantage is not None):
             parser.error("--espn-pregame-prior requires --rolling-elo and its default Elo strength input.")
         if args.paths < 1 or args.poll_seconds < 15 or (args.watch and (args.through or args.summary)):
