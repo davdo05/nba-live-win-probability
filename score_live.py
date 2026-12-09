@@ -56,14 +56,26 @@ def evaluate_files(files):
         "paired": paired_interval(matched.game_id, matched.outcome, matched.home_probability,
                                   matched.espn_probability),
     }
+    rolling = matched.get("rolling_elo_probability", matched.home_probability).fillna(matched.home_probability)
+    if "rolling_elo_probability" in matched:
+        paired = matched.dropna(subset=["rolling_elo_probability"])
+        if not paired.empty:
+            result["espn_prior_vs_rolling"] = {
+                "games": int(paired.game_id.nunique()),
+                "plays": len(paired),
+                "espn_prior": score(paired.outcome, paired.home_probability),
+                "rolling_elo": score(paired.outcome, paired.rolling_elo_probability),
+                "paired": paired_interval(paired.game_id, paired.outcome, paired.home_probability,
+                                          paired.rolling_elo_probability),
+            }
     if "preseason_elo_probability" in matched:
-        paired = matched.dropna(subset=["preseason_elo_probability"])
+        paired = matched.assign(rolling=rolling).dropna(subset=["preseason_elo_probability"])
         if not paired.empty:
             result["rolling_vs_preseason"] = {
                 "plays": len(paired),
-                "rolling_elo": score(paired.outcome, paired.home_probability),
+                "rolling_elo": score(paired.outcome, paired["rolling"]),
                 "preseason_elo": score(paired.outcome, paired.preseason_elo_probability),
-                "paired": paired_interval(paired.game_id, paired.outcome, paired.home_probability,
+                "paired": paired_interval(paired.game_id, paired.outcome, paired["rolling"],
                                           paired.preseason_elo_probability),
             }
     return result

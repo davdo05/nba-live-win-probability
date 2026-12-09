@@ -19,6 +19,7 @@ from data import extract_shots, infer_offense, shot_zones
 from espn import fetch_summary
 from improve import features
 from possession import PossessionModel
+from pregame_prior import anchored_probability, espn_pregame_probability, recorded_prior
 from regulation_archive import opening_possessions
 from rolling_elo import freeze_ratings
 from sequence_model import FORM_HALF_LIFE, FORM_SCALE, shooting_prior, substituted_form, training_tables
@@ -163,6 +164,42 @@ def market_quote(ticker):
             "kalshi_ticker": ticker}
 
 
+def apply_pregame_prior(model, payload, result, prior, opening_probability, paths):
+    probability, observed_at = prior
+    metadata = {"pregame_home_probability": probability, "pregame_observed_at": observed_at,
+                "pregame_source": "espn_matchup_predictor"}
+    if result["status"] == "awaiting_play":
+        competition = payload["header"]["competitions"][0]
+        if competition.get("status", {}).get("type", {}).get("state") == "pre":
+            result = {**result, **metadata, "status": "pregame", "game_id": int(competition["id"]),
+                      "home_probability": probability}
+        return result, opening_probability
+    if result["status"] != "forecast":
+        return result, opening_probability
+
+    if opening_probability is None:
+        opening_play = next((play for play in payload.get("plays", [])
+                             if play.get("period", {}).get("number") == 1
+                             and play.get("clock", {}).get("displayValue") == "12:00"
+                             and play.get("homeScore") == play.get("awayScore") == 0), None)
+        if opening_play is None:
+            return result, opening_probability
+        if str(opening_play["id"]) == result["play_id"]:
+            opening_probability = result["home_probability"]
+        else:
+            opening = forecast(model, payload, through=str(opening_play["id"]), paths=paths)
+            if opening["status"] != "forecast":
+                return result, opening_probability
+            opening_probability = opening["home_probability"]
+
+    minutes, _, seconds = result["clock"].rpartition(":")
+    remaining = float(minutes or 0) * 60 + float(seconds) + 720 * (4 - result["period"])
+    original = result["home_probability"]
+    adjusted = anchored_probability(original, opening_probability, probability, remaining)
+    return {**result, **metadata, "rolling_elo_probability": original,
+            "home_probability": adjusted}, opening_probability
+
+
 def serve(args):
     model = joblib.load(args.model)
     preseason = model.copy() if args.rolling_elo else None
@@ -171,6 +208,8 @@ def serve(args):
     previous = None
     rating_info = None
     feed_digest = None
+    prior = None
+    opening_probability = None
     while True:
         try:
             payload = json.loads(source.read_text()) if source else fetch_summary(args.game_id)
@@ -193,6 +232,9 @@ def serve(args):
                     rating_info = {"rating_mode": "rolling_elo", **metadata}
                 else:
                     rating_info = {"rating_mode": "preseason"}
+                if args.espn_pregame_prior:
+                    competition = payload["header"]["competitions"][0]
+                    prior = recorded_prior(args.feed_log, competition["id"])
         except (OSError, HTTPException, json.JSONDecodeError) as error:
             if not args.watch:
                 raise
@@ -202,8 +244,15 @@ def serve(args):
             if preseason is not None and result["status"] == "forecast":
                 baseline = forecast(preseason, payload, args.through, args.pregame_home_advantage, args.paths)
                 result["preseason_elo_probability"] = baseline["home_probability"]
+            if args.espn_pregame_prior:
+                projection = espn_pregame_probability(payload)
+                if projection is not None and (prior is None or prior[0] != projection):
+                    prior = projection, received
+                if prior is not None:
+                    result, opening_probability = apply_pregame_prior(
+                        model, payload, result, prior, opening_probability, args.paths)
             market_time = None
-            if args.kalshi_ticker and result["status"] == "forecast":
+            if args.kalshi_ticker and result["status"] in {"pregame", "forecast"}:
                 try:
                     prices = market_quote(args.kalshi_ticker)
                 except (OSError, HTTPException, ValueError, TypeError, KeyError):
@@ -244,6 +293,8 @@ if __name__ == "__main__":
     live.add_argument("--pregame-home-advantage", type=float)
     live.add_argument("--paths", type=int, default=4096)
     live.add_argument("--rolling-elo", action="store_true", help="Freeze updated Elo using earlier completed games.")
+    live.add_argument("--espn-pregame-prior", action="store_true",
+                      help="Anchor the live model to ESPN's Matchup Predictor captured before tipoff.")
     local_ratings = Path(".data/regulation_v1")
     live.add_argument("--ratings-archive", type=Path,
                       default=local_ratings if local_ratings.is_dir() else Path("data/ratings"))
@@ -256,6 +307,8 @@ if __name__ == "__main__":
     if args.command == "train":
         print(json.dumps(train(args.cache, args.season, args.model)))
     else:
+        if args.espn_pregame_prior and (not args.rolling_elo or args.pregame_home_advantage is not None):
+            parser.error("--espn-pregame-prior requires --rolling-elo and its default Elo strength input.")
         if args.paths < 1 or args.poll_seconds < 15 or (args.watch and (args.through or args.summary)):
             parser.error("Use positive paths, polling of at least 15 seconds, and a game ID for watch mode.")
         serve(args)

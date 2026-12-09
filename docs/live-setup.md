@@ -29,6 +29,8 @@ The watcher checks ESPN every 20 seconds, prints updates in Terminal, and append
 
 For rolling Elo, run from the full project checkout and add `--rolling-elo`. Start it on the game's Eastern date. It loads the local season archive, applies ESPN finals from earlier Eastern dates, and freezes those ratings for the whole game. Use `--log "results/rolling_${GAME_ID}.jsonl"` to keep that test in its own log. Each rolling forecast records the ratings hash, cutoff date, and preseason-Elo forecast for the same play. After the final, the scorer reports rolling versus preseason Elo alongside the comparison with ESPN.
 
+The slate recorder enables `--espn-pregame-prior` by default. For a manual run, add it along with `--rolling-elo` and `--feed-log "results/espn_feed_${GAME_ID}.jsonl.gz"`. Start before tipoff so the watcher can capture ESPN's Matchup Predictor. The live model uses that published probability at the opening and fades the adjustment in log odds with regulation time remaining. If a pre-tip predictor or the 0–0 opening state is missing, the live forecast uses rolling Elo. Logs retain the pre-tip capture timestamp and the unadjusted rolling-Elo forecast. Treat the resulting model as ESPN-informed when comparing it with ESPN; `score_live.py` also reports a paired comparison against standalone rolling Elo.
+
 ## Score the recording
 
 After the watcher exits, run this in the same terminal.

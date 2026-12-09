@@ -33,7 +33,7 @@ footer{margin-top:1rem;color:var(--muted);font-size:.875rem}
   <div class="card"><span class="muted" id="score-label">Away at home</span><span class="value" id="score">—</span></div>
   <div class="card"><span class="muted" id="model-label">Model</span><span class="value ours" id="model">—</span></div>
   <div class="card"><span class="muted">Preseason Elo</span><span class="value preseason" id="preseason">—</span></div>
-  <div class="card"><span class="muted">ESPN</span><span class="value espn" id="espn">—</span></div>
+  <div class="card"><span class="muted" id="espn-label">ESPN</span><span class="value espn" id="espn">—</span></div>
   <div class="card"><span class="muted">Kalshi</span><span class="value market" id="kalshi">—</span></div>
   <div class="card"><span class="muted">Game clock</span><span class="value" id="clock">—</span></div>
 </section>
@@ -120,9 +120,11 @@ function render(data) {
   plotted = records.filter(row => row.status === "forecast");
   const last = records[records.length - 1];
   const latestForecast = plotted[plotted.length - 1];
+  const display = (last && last.status === "pregame") ? last : latestForecast;
+  const pretip = display && display.status === "pregame";
   const state = last && Number.isFinite(last.home_score) ? last : latestForecast;
   const status = {
-    awaiting_play: "Waiting for tipoff", forecast: "Live log",
+    awaiting_play: "Waiting for tipoff", pregame: "Pregame", forecast: "Live log",
     awaiting_confirmed_result_or_overtime: "Awaiting final or overtime", final: "Final"
   };
   el("game").textContent = data.game;
@@ -142,11 +144,13 @@ function render(data) {
                                                 : (data.schedule_status || "Waiting for the watcher");
   el("score").textContent = state ? gameScore(state) : "—";
   el("clock").textContent = state ? gameClock(state) : "—";
-  el("model").textContent = latestForecast ? percent(latestForecast.home_probability) : "—";
-  el("model-label").textContent = data.log && data.log.startsWith("rolling_") ? "Rolling Elo" : "Model";
+  el("model").textContent = display ? percent(display.home_probability) : "—";
+  el("model-label").textContent = display && display.pregame_source ? "ESPN-anchored model"
+    : data.log && data.log.startsWith("rolling_") ? "Rolling Elo" : "Model";
   el("preseason").textContent = latestForecast ? percent(latestForecast.preseason_elo_probability) : "—";
-  el("espn").textContent = latestForecast ? percent(latestForecast.espn_probability) : "—";
-  el("kalshi").textContent = latestForecast ? percent(latestForecast.kalshi_probability) : "—";
+  el("espn-label").textContent = pretip ? "ESPN Matchup Predictor" : "ESPN";
+  el("espn").textContent = display ? percent(pretip ? display.pregame_home_probability : display.espn_probability) : "—";
+  el("kalshi").textContent = display ? percent(display.kalshi_probability) : "—";
   el("count").textContent = "· " + plotted.length + " recorded";
   const body = el("history");
   const fragment = document.createDocumentFragment();

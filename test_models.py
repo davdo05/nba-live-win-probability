@@ -15,14 +15,55 @@ from improve import bootstrap, features
 from live import forecast, read_plays
 from pace import posterior_pace
 from possession import DURATIONS, RegulationSimulator
+from pregame_prior import anchored_probability, espn_pregame_probability
 from regulation_archive import opening_possessions
 from rolling_elo import freeze_ratings
-from score_live import matched_forecasts
+from score_live import evaluate_files, matched_forecasts
 from sequence_model import shooting_prior, substituted_form
 from shooting import filter_form
 
 
 class ModelTests(unittest.TestCase):
+    def test_pregame_prior_matches_teams_and_requires_a_pre_tip_snapshot(self):
+        competition = {"status": {"type": {"state": "pre"}}, "competitors": [
+            {"homeAway": "home", "team": {"id": "1"}},
+            {"homeAway": "away", "team": {"id": "2"}},
+        ]}
+        payload = {"header": {"competitions": [competition]}, "predictor": {
+            "homeTeam": {"id": "1", "gameProjection": "41.9"},
+            "awayTeam": {"id": "2", "gameProjection": "58.1"},
+        }}
+        self.assertAlmostEqual(espn_pregame_probability(payload), .419)
+        payload["predictor"]["homeTeam"]["id"] = "2"
+        self.assertIsNone(espn_pregame_probability(payload))
+        payload["predictor"]["homeTeam"]["id"] = "1"
+        competition["status"]["type"]["state"] = "in"
+        self.assertIsNone(espn_pregame_probability(payload))
+
+    def test_espn_prior_sets_the_opening_and_fades_by_the_end_of_regulation(self):
+        self.assertAlmostEqual(anchored_probability(.518, .518, .419, 2880), .419)
+        midway = anchored_probability(.518, .518, .419, 1440)
+        self.assertLess(.419, midway)
+        self.assertLess(midway, .518)
+        self.assertEqual(anchored_probability(.82, .518, .419, 0), .82)
+        self.assertEqual(anchored_probability(.82, .518, .419, -100), .82)
+
+    def test_live_scoring_keeps_the_rolling_elo_control_separate(self):
+        state = {"game_id": 1, "play_id": "123", "mode": "feed", "model_sha256": "test",
+                 "period": 1, "clock": "12:00", "home_score": 0, "away_score": 0}
+        forecast_row = {**state, "status": "forecast", "observed_at": "2026-12-08T12:01:00+00:00",
+                        "home_probability": .419, "rolling_elo_probability": .518,
+                        "preseason_elo_probability": .493, "espn_probability": .428}
+        final_row = {**state, "status": "final", "observed_at": "2026-12-08T15:00:00+00:00",
+                     "home_score": 100, "away_score": 99}
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "forecast.jsonl"
+            path.write_text("".join(json.dumps(row) + "\n" for row in (forecast_row, final_row)))
+            scores = evaluate_files([path])
+        self.assertEqual(scores["espn_prior_vs_rolling"]["rolling_elo"],
+                         scores["rolling_vs_preseason"]["rolling_elo"])
+        self.assertEqual(scores["espn_prior_vs_rolling"]["espn_prior"], scores["model"])
+
     def test_rolling_elo_excludes_archived_unfinished_and_same_day_games(self):
         def event(game_id, date, complete=True):
             return {"season": {"year": 2027, "type": 2}, "competitions": [{

@@ -87,7 +87,7 @@ def run(args, children):
             if any(row.get("status") == "final" for row in read_records(path)):
                 continue
             command = [sys.executable, "-u", "live.py", "forecast", "--model", str(model),
-                       "--game-id", gid, "--paths", "1024", "--rolling-elo", "--watch",
+                       "--game-id", gid, "--paths", "1024", "--rolling-elo", "--espn-pregame-prior", "--watch",
                        "--log", str(path), "--feed-log", str(index.parent / f"espn_feed_{gid}.jsonl.gz"),
                        "--kalshi-ticker", game["kalshi_ticker"]]
             caffeinate = shutil.which("caffeinate")
