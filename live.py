@@ -172,6 +172,8 @@ def pickcenter_home_spread(payload):
     for quote in payload.get("pickcenter", []):
         try:
             spread = abs(float(quote["spread"]))
+            if not np.isfinite(spread):
+                continue
             home = quote["homeTeamOdds"]
             away = quote["awayTeamOdds"]
             if str(home["teamId"]) != teams["home"] or str(away["teamId"]) != teams["away"]:
@@ -187,6 +189,16 @@ def pickcenter_home_spread(payload):
 def probability_to_elo_edge(probability):
     probability = float(np.clip(probability, 1e-5, 1 - 1e-5))
     return 400.0 * np.log10(probability / (1 - probability))
+
+
+def pretip_home_spread(payload, observed_at):
+    competition = payload["header"]["competitions"][0]
+    if competition.get("status", {}).get("type", {}).get("state") != "pre" or payload.get("plays"):
+        return None
+    tip = competition.get("date")
+    if tip is None or datetime.fromisoformat(observed_at) >= datetime.fromisoformat(tip.replace("Z", "+00:00")):
+        return None
+    return pickcenter_home_spread(payload)
 
 
 def apply_pregame_prior(model, payload, result, prior, opening_probability, paths):
@@ -234,6 +246,8 @@ def serve(args):
     rating_info = None
     feed_digest = None
     prior = None
+    frozen_spread = None
+    use_spread = args.spread_anchor or args.shadow_spread
     opening_probability = None
     while True:
         try:
@@ -260,6 +274,13 @@ def serve(args):
                 if args.espn_pregame_prior:
                     competition = payload["header"]["competitions"][0]
                     prior = recorded_prior(args.feed_log, competition["id"])
+                if use_spread:
+                    competition = payload["header"]["competitions"][0]
+                    frozen_spread = recorded_prior(args.feed_log, competition["id"], pretip_home_spread)
+            if use_spread:
+                spread = pretip_home_spread(payload, received)
+                if spread is not None:
+                    frozen_spread = spread, received
         except (OSError, HTTPException, json.JSONDecodeError) as error:
             if not args.watch:
                 raise
@@ -276,14 +297,15 @@ def serve(args):
                 if prior is not None:
                     result, opening_probability = apply_pregame_prior(
                         model, payload, result, prior, opening_probability, args.paths)
-            if args.shadow_spread and prior is not None and result["status"] == "forecast":
-                spread = pickcenter_home_spread(payload)
-                if spread is not None:
-                    bpi_edge = probability_to_elo_edge(prior[0])
+            if use_spread and frozen_spread is not None and result["status"] == "forecast":
+                spread_weight = 1.0 if args.spread_anchor else args.shadow_spread_weight
+                if spread_weight == 1 or prior is not None:
+                    spread, spread_seen = frozen_spread
                     spread_edge = spread / 1.1 * 50.0
-                    spread_weight = args.shadow_spread_weight
-                    combined_edge = ((1 - spread_weight) * bpi_edge
-                                     + spread_weight * spread_edge)
+                    combined_edge = spread_edge
+                    if spread_weight < 1:
+                        combined_edge = ((1 - spread_weight) * probability_to_elo_edge(prior[0])
+                                         + spread_weight * spread_edge)
                     combined_spread = combined_edge / 50.0 * 1.1
                     shadow = forecast(model, payload, args.through, combined_spread, args.paths,
                                       elo_edge_override=combined_edge)
@@ -292,7 +314,11 @@ def serve(args):
                                    "spread_shadow_edge": combined_edge,
                                    "spread_shadow_weight": spread_weight,
                                    "spread_shadow_source": "espn_pickcenter",
-                                   "spread_shadow_observed_at": received})
+                                   "spread_shadow_observed_at": spread_seen})
+                    if args.spread_anchor:
+                        result["fallback_home_probability"] = result["home_probability"]
+                        result["home_probability"] = shadow["home_probability"]
+                        result["forecast_variant"] = "pretip_spread"
             market_time = None
             if args.kalshi_ticker and result["status"] in {"pregame", "forecast"}:
                 try:
@@ -339,6 +365,8 @@ if __name__ == "__main__":
                       help="Anchor the live model to ESPN's Matchup Predictor captured before tipoff.")
     live.add_argument("--shadow-spread", action="store_true",
                       help="Log a BPI-plus-spread possession candidate without replacing the main forecast.")
+    live.add_argument("--spread-anchor", action="store_true",
+                      help="Use a captured pre-tip spread as the main live forecast when available.")
     live.add_argument("--shadow-spread-weight", type=float, default=1.0,
                       help="Weight on the signed pre-tip spread in the shadow strength edge.")
     local_ratings = Path(".data/regulation_v1")

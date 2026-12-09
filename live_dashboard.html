@@ -145,7 +145,8 @@ function render(data) {
   el("score").textContent = state ? gameScore(state) : "—";
   el("clock").textContent = state ? gameClock(state) : "—";
   el("model").textContent = display ? percent(display.home_probability) : "—";
-  el("model-label").textContent = display && display.pregame_source ? "ESPN-anchored model"
+  el("model-label").textContent = display && display.forecast_variant === "pretip_spread" ? "Pre-tip spread model"
+    : display && display.pregame_source ? "ESPN-anchored model"
     : data.log && data.log.startsWith("rolling_") ? "Rolling Elo" : "Model";
   el("preseason").textContent = latestForecast ? percent(latestForecast.preseason_elo_probability) : "—";
   el("espn-label").textContent = pretip ? "ESPN Matchup Predictor" : "ESPN";

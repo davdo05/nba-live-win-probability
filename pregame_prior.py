@@ -22,7 +22,7 @@ def espn_pregame_probability(payload):
     return None
 
 
-def recorded_prior(path, game_id):
+def recorded_prior(path, game_id, read_value=None):
     """Recover the last valid pre-tip observation after a watcher restart."""
     prior = None
     if path is None or not path.exists():
@@ -39,9 +39,10 @@ def recorded_prior(path, game_id):
                     continue
                 if competition.get("status", {}).get("type", {}).get("state") != "pre":
                     break
-                probability = espn_pregame_probability(payload)
-                if probability is not None and (prior is None or prior[0] != probability):
-                    prior = probability, row["observed_at"]
+                value = (read_value(payload, row["observed_at"]) if read_value is not None
+                         else espn_pregame_probability(payload))
+                if value is not None and (read_value is not None or prior is None or prior[0] != value):
+                    prior = value, row["observed_at"]
     except (EOFError, gzip.BadGzipFile):
         # An interrupted gzip member can follow complete pregame captures.
         pass

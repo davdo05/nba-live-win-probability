@@ -33,6 +33,8 @@ The slate recorder enables `--espn-pregame-prior` by default. For a manual run, 
 
 ## Score the recording
 
+The slate uses the last sportsbook spread captured before scheduled tipoff as the main in-game model input. The ESPN anchor and Elo provide fallback forecasts when a spread is unavailable. Archived feed captures let a restarted watcher recover the same pre-tip spread. The three-way live score uses a common play state and requires Kalshi and ESPN receipt times within five seconds.
+
 After the watcher exits, run this in the same terminal.
 
 ```bash

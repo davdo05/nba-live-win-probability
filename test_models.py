@@ -12,7 +12,7 @@ from benchmark import compare
 from data import infer_offense
 from espn import match_forecast
 from improve import bootstrap, features
-from live import forecast, pickcenter_home_spread, probability_to_elo_edge, read_plays
+from live import forecast, pickcenter_home_spread, pretip_home_spread, probability_to_elo_edge, read_plays
 from pace import posterior_pace
 from possession import DURATIONS, RegulationSimulator
 from pregame_prior import anchored_probability, espn_pregame_probability
@@ -49,6 +49,12 @@ class ModelTests(unittest.TestCase):
             "awayTeamOdds": {"teamId": "2", "favorite": True}}]}
         self.assertAlmostEqual(pickcenter_home_spread(payload), -5.5)
         self.assertAlmostEqual(probability_to_elo_edge(.5), 0.)
+        competition = payload["header"]["competitions"][0]
+        competition.update(date="2026-12-09T00:00Z", status={"type": {"state": "pre"}})
+        self.assertEqual(pretip_home_spread(payload, "2026-12-08T23:59:00+00:00"), -5.5)
+        self.assertIsNone(pretip_home_spread(payload, "2026-12-09T00:00:00+00:00"))
+        competition["status"]["type"]["state"] = "in"
+        self.assertIsNone(pretip_home_spread(payload, "2026-12-08T23:59:00+00:00"))
 
     def test_espn_prior_sets_the_opening_and_fades_by_the_end_of_regulation(self):
         self.assertAlmostEqual(anchored_probability(.518, .518, .419, 2880), .419)
