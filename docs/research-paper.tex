@@ -95,11 +95,11 @@ Stronger in-game form shrinkage, 256 paths & -- & .399428 & Retired\\
 
 \textbf{Empirical Bayes and endgame context.} Raising player-zone prior concentration from 35 to 70 improved point estimates by 0.000130 and 0.000009. Both game-level intervals included zero. This trial varied the strength of shrinkage toward the league mean. It did not propagate posterior uncertainty into possessions. Lowering the in-game form scale from 0.30 to 0.05 and shortening its half-life from 360 to 120 seconds slightly worsened 2023--24 log loss. The recent-event feature code filtered by clock and could admit later plays recorded at the same clock. Those context results are exploratory. The foul trial added predictors to a stack, and a separate foul transition model remains untested.
 
-\textbf{Live comparability.} The historical inputs can include archived spreads and evolving Elo. The live watcher falls back to frozen preseason Elo when no pregame spread is supplied. A prospective pilot will measure the performance of that live configuration.
+\textbf{Live comparability.} The historical inputs can include archived spreads and evolving Elo. For the December 10 live slate, the watcher used a captured pre-tip spread when available, followed by ESPN's pregame probability and rolling Elo. Preseason Elo was a comparison baseline.
 
 \clearpage
 \section{Prospective validation}
-\textbf{Replay checks.} The archived feed reproduced forecasts after every later event was removed. This was checked at 18 late-game states across 18 games with the earlier model and at nine states across all four quarters with the frozen regulation model. The latter used 4,096 simulated paths and took 28--59 ms per forecast locally, excluding network latency. The project passed 14 automated tests at the last verification. These checks establish that the archived replay works. No forecasts captured during an ongoing game were scored in this study.
+\textbf{Replay checks.} The archived feed reproduced forecasts after every later event was removed. This was checked at 18 late-game states across 18 games with the earlier model and at nine states across all four quarters with the frozen regulation model. The latter used 4,096 simulated paths and took 28--59 ms per forecast locally, excluding network latency. The project passed 14 automated tests at the time of those checks. The live results section reports forecasts captured during the December 10 games.
 
 \textbf{Primary source.} Use ESPN's public scoreboard JSON to find a scheduled game's event ID. Its game-summary JSON provides play-by-play and can include ESPN's win probability keyed by play ID. The existing collector consumes this schema. Live arrival and coverage of ESPN probability values should be measured during the pilot \cite{espn}.
 
@@ -127,4 +127,39 @@ python score_live.py results/prospective_GAME_ID.jsonl \
 \bibitem{leverage} NBA. \href{https://www.nba.com/news/leverage-stat-explainer}{Leverage Score explainer}, 2026.
 \bibitem{sportradar} Sportradar. \href{https://developer.sportradar.com/basketball/reference/nba-play-by-play}{NBA Game Play-by-Play API}.
 \end{thebibliography}
+\clearpage
+\section{Live performance on December 10, 2026}
+The December 10, 2026 live slate covered 13 completed games and 1,557 matched game states. We scored the first eligible observation for each state when the ESPN and Kalshi captures were within five seconds. The forecasts were recorded during play. Each matched state contributes equally to the aggregate. Coverage varied by game.
+
+Across all 13 games, our log loss and Brier score were 0.76553 / 0.25392, versus 0.70997 / 0.23353 for ESPN and 0.68653 / 0.23334 for Kalshi. On the 1,127 matched states in the ten spread-model games, the respective scores were 0.97869 / 0.33169, 0.91547 / 0.30731, and 0.87592 / 0.30489.
+
+The watcher missed both the sportsbook spread and ESPN's pregame win probability for Raptors at Bucks and Trail Blazers at Mavericks, so both used rolling Elo. Thunder at Suns had an ESPN pregame probability and used the ESPN anchor after the watcher missed the spread. The other ten games used the pre-tip spread model.
+
+Each score cell shows log loss / Brier score. Lower is better. LL and BS indicate where our forecast beat the benchmark using unrounded scores.
+
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrll}
+\hline
+Game & States & Our model & ESPN & Kalshi & vs.\ ESPN & vs.\ Kalshi \\
+\hline
+Knicks at Hornets & 42 & 0.90346 / 0.34577 & 0.88666 / 0.33683 & 0.75337 / 0.29071 & -- & -- \\
+Bulls at Magic & 43 & 0.56496 / 0.20686 & 0.55776 / 0.19408 & 0.58983 / 0.21705 & -- & LL, BS \\
+Pacers at Wizards & 28 & 0.75704 / 0.27427 & 0.71521 / 0.25561 & 0.77327 / 0.28639 & -- & LL, BS \\
+Pistons at 76ers & 17 & 0.00100092 / 0.00000016 & 0.00100050 / 0.00000100 & 0.00501254 / 0.00002500 & BS & LL, BS \\
+Pelicans at Nets & 107 & 0.57601 / 0.20466 & 0.58721 / 0.20765 & 0.60752 / 0.21792 & LL, BS & LL, BS \\
+Cavaliers at Heat & 73 & 0.00150 / 0.00000 & 0.00100 / 0.00000 & 0.00501 / 0.00003 & -- & LL, BS \\
+Raptors at Bucks & 116 & 0.19127 / 0.03886 & 0.11964 / 0.01704 & 0.11751 / 0.01628 & -- & -- \\
+Trail Blazers at Mavericks & 119 & 0.10500 / 0.02356 & 0.09158 / 0.02296 & 0.09145 / 0.01877 & -- & -- \\
+Thunder at Suns & 195 & 0.27827 / 0.07298 & 0.25084 / 0.06446 & 0.29363 / 0.07989 & -- & LL, BS \\
+Nuggets at Warriors & 198 & 0.32709 / 0.09962 & 0.31069 / 0.09550 & 0.33416 / 0.10514 & -- & LL, BS \\
+Jazz at Lakers & 219 & 2.14370 / 0.71990 & 1.66812 / 0.58250 & 1.87149 / 0.64683 & -- & -- \\
+Timberwolves at Kings & 214 & 1.91318 / 0.66474 & 2.09271 / 0.68642 & 1.63867 / 0.59174 & LL, BS & -- \\
+Rockets at Clippers & 186 & 0.07601 / 0.00636 & 0.06928 / 0.00589 & 0.08793 / 0.00874 & -- & LL, BS \\
+\hline
+\end{tabular}
+\end{center}
+
+The model beat ESPN on both metrics in two games and on Brier alone in one. It beat Kalshi on both metrics in eight games. Pelicans at Nets was the only game where it beat both benchmarks on both metrics.
+
 \end{document}
